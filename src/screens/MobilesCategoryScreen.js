@@ -1,0 +1,54 @@
+import { View, Text, TouchableOpacity, TouchableHighlight } from "react-native";
+import React from "react";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { ChevronRight, MoveLeft } from "lucide-react-native";
+import { useNavigation } from "@react-navigation/native";
+
+export default function MobilesCategoryScreen() {
+  const navigation = useNavigation();
+  return (
+    <SafeAreaView className="flex-1 bg-background">
+      <View className="flex flex-col px-6 py-4">
+        <View className="flex flex-row items-center py-2 gap-3">
+          <TouchableOpacity
+            onPress={() => {
+              navigation.goBack();
+            }}
+            className="overflow-hidden rounded-lg"
+          >
+            <MoveLeft size={40} color="white" strokeWidth={1.5} />
+          </TouchableOpacity>
+          <Text className="text-white text-3xl font-medium">Mobiles</Text>
+        </View>
+        <View className="mt-6">
+          {["Mobile Phones", "Accessories", "Tablets"].map(
+            (category, index) => (
+              <View key={index} className="flex flex-col gap-1">
+                <TouchableHighlight
+                  onPress={() => {
+                    navigation.navigate("DetailsScreen", {
+                      itemData: { title: category },
+                      context: "Mobiles",
+                    });
+                  }}
+                  className="rounded-lg"
+                >
+                  <View className="flex flex-row justify-between items-center gap-4 py-5 px-2">
+                    <View className="flex flex-row items-center gap-4">
+                      {/* <Heart size={50} color="white" strokeWidth={1.2} /> */}
+                      <Text className="text-white text-2xl font-regular">
+                        {category}
+                      </Text>
+                    </View>
+                    <ChevronRight size={24} color="white" strokeWidth={1.2} />
+                  </View>
+                </TouchableHighlight>
+                <View style={{ height: 1, backgroundColor: "#808080" }}></View>
+              </View>
+            )
+          )}
+        </View>
+      </View>
+    </SafeAreaView>
+  );
+}
