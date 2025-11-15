@@ -18,13 +18,6 @@ export default function Accessories({ accessoriesDataInfo }) {
   }, [accessoriesData]);
   return (
     <>
-      {/* <ModalInfo
-        options={options}
-        selectedField={"Select Brand"}
-        visible={visible}
-        setVisible={setVisible}
-        setModalData={(data) => handleInputChange("brand", data)}
-      /> */}
       <View
         style={{ width: "100%" }}
         className="flex flex-col justify-center gap-6"
@@ -74,37 +67,7 @@ export default function Accessories({ accessoriesDataInfo }) {
             </Chip>
           </View>
         </View>
-        {/* <TextInput
-          label="Brand/Model/Variant *"
-          mode="flat" // use "outlined" if you prefer a boxed look
-          value={phoneData.brand}
-          onChangeText={(text) => handleInputChange("brand", text)}
-          numberOfLines={1}
-          textColor="#ffffff"
-          style={{
-            backgroundColor: "transparent", // removes Paper's default background
-            fontSize: 18,
-            color: "#fff",
-            width: "100%",
-          }}
-          theme={{
-            colors: {
-              primary: "#808080", // underline color when focused
-              onSurfaceVariant: "gray", // label/placeholder color
-              surfaceVariant: "#808080",
-            },
-          }}
-          underlineColor="#808080" // underline color when not focused
-          activeUnderlineColor="#808080" // underline color when focused
-          // right={
-          //   <TextInput.Icon
-          //     icon="menu-down"
-          //     onPress={() => {
-          //       setVisible(true);
-          //     }}
-          //   />
-          // }
-        /> */}
+        
       </View>
     </>
   );

@@ -30,9 +30,9 @@ export default function ModalInfo({
         // Handle modal close if needed
       }}
     >
-      <View className="flex-1 justify-center items-center">
+      <View className="flex-1 justify-center items-center bg-[#1b1b1bc9]">
         <View
-          style={{ height: height * 0.4, width: width * 0.7 }}
+          style={{ height: height * 0.5, width: width * 0.8 }}
           className="flex flex-col gap-5 bg-black rounded-xl px-4 py-4"
         >
           <Text className="text-white text-2xl font-medium mt-2">

@@ -1,52 +1,108 @@
-import { View, Text, ViewComponent, Dimensions, FlatList } from "react-native";
+import {
+  View,
+  Text,
+  ViewComponent,
+  Dimensions,
+  FlatList,
+  TouchableHighlight,
+  TouchableOpacity,
+} from "react-native";
 import React from "react";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Feather } from "@expo/vector-icons";
 import ChocoButtons from "../components/ChocoButtons.js";
 import ItemCards from "../components/ItemCards.js";
+import { Bell, ChevronRight, MessageCircle } from "lucide-react-native";
+import { useNavigation } from "@react-navigation/native";
 
 export default function HomeScreen() {
   const { width, height } = Dimensions.get("window");
+  const navigation = useNavigation();
   const tabData = [
-    { id: 0, title: "Cars" },
-    { id: 1, title: "Properties" },
-    { id: 3, title: "Mobiles" },
-    { id: 4, title: "Consoles" },
-    { id: 5, title: "Bikes" },
-    { id: 6, title: "Appliances" },
-    { id: 7, title: "Furniture" },
-    { id: 8, title: "See all" },
+    { id: 0, title: "Cars", icon: "car" },
+    { id: 1, title: "Properties", icon: "property" },
+    { id: 3, title: "Mobiles", icon: "mobile" },
+    { id: 4, title: "Consoles", icon: "console" },
+    { id: 5, title: "Bikes", icon: "bike" },
+    { id: 6, title: "Appliances", icon: "appliance" },
+    { id: 7, title: "Furniture", icon: "furniture" },
+    { id: 8, title: "See all", icon: "more" },
   ];
+  const icons = {
+    car: require("../../assets/car.png"),
+    property: require("../../assets/property.png"),
+    mobile: require("../../assets/phone.png"),
+    console: require("../../assets/consoles.png"),
+    bike: require("../../assets/bike.png"),
+    appliance: require("../../assets/appliances.png"),
+    furniture: require("../../assets/sofa.png"),
+    more: require("../../assets/tv.png"),
+  };
 
   return (
-    <SafeAreaView className="flex-1 bg-background">
+    <SafeAreaView edges={["top"]} className="flex-1 bg-background">
       <FlatList
         showsVerticalScrollIndicator={false}
         numColumns={2}
         data={tabData} // array of items
         renderItem={({ item }) => <ItemCards title={item.title} />} // how each item should look
         keyExtractor={(item) => item.id} // unique key for each item
-        contentContainerStyle={{ gap: 14, paddingHorizontal: 16 }}
+        contentContainerStyle={{
+          gap: 14,
+          paddingHorizontal: 14,
+          paddingBottom: 20,
+        }}
         columnWrapperStyle={{
           gap: 14,
         }}
         ListHeaderComponent={
           <View className="flex flex-col gap-4 mt-4">
             <View className="flex flex-row justify-between items-center">
-              <View
-                style={{ width: width * 0.5, height: width * 0.12 }}
-                className="flex flex-row gap-2 justify-center items-center bg-smallBut rounded-full p-3 "
+              <TouchableOpacity
+                onPress={() => {
+                  navigation.navigate("SelectLocationScreen", {
+                    itemData: { context: "home_screen" },
+                  });
+                  // handleSubmit();
+                }}
               >
-                <Text className="text-white text-md">
-                  Dilshad Garden, Delhi
-                </Text>
-                <Feather name="chevron-right" size={20} color="white" />
-              </View>
-              <View
-                style={{ width: width * 0.12, height: width * 0.12 }}
-                className="flex flex-row gap-2 justify-center items-center bg-smallBut rounded-full p-3 "
-              >
-                <Feather name="bell" size={22} color="white" />
+                <View
+                  // style={{ width: width * 0.5, height: width * 0.12 }}
+                  className="flex flex-row gap-3 justify-between items-center bg-smallBut rounded-full px-4 py-3 "
+                >
+                  <Text className="text-white text-md">
+                    Dilshad Garden, Delhi
+                  </Text>
+                  <ChevronRight size={20} color="white" strokeWidth={2} />
+                </View>
+              </TouchableOpacity>
+              <View className="flex flex-row gap-2">
+                <TouchableHighlight
+                  onPress={() => {
+                    console.log("Notifications Pressed");
+                  }}
+                  className="rounded-full"
+                >
+                  <View
+                    // style={{ width: width * 0.12, height: width * 0.12 }}
+                    className="flex flex-row gap-2 justify-center items-center bg-smallBut rounded-full p-3 "
+                  >
+                    <Bell size={22} color="white" strokeWidth={2} />
+                  </View>
+                </TouchableHighlight>
+                <TouchableHighlight
+                  onPress={() => {
+                    navigation.navigate("ChatScreen");
+                  }}
+                  className="rounded-full"
+                >
+                  <View
+                    style={{ width: width * 0.12, height: width * 0.12 }}
+                    className="flex flex-row gap-2 justify-center items-center bg-smallBut rounded-full p-3 "
+                  >
+                    <MessageCircle size={22} color="white" strokeWidth={2} />
+                  </View>
+                </TouchableHighlight>
               </View>
             </View>
             <View
@@ -62,7 +118,13 @@ export default function HomeScreen() {
               showsVerticalScrollIndicator={false}
               numColumns={4}
               data={tabData} // array of items
-              renderItem={({ item }) => <ChocoButtons title={item.title} />} // how each item should look
+              renderItem={({ item, index }) => (
+                <ChocoButtons
+                  title={item.title}
+                  icon={icons[item.icon]}
+                  index={index}
+                />
+              )} // how each item should look
               keyExtractor={(item) => item.id} // unique key for each item
               // contentContainerStyle={{ gap: 14 }}
               columnWrapperStyle={{

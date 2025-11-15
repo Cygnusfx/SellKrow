@@ -7,8 +7,8 @@ import { useNavigation } from "@react-navigation/native";
 export default function MyOrdersScreen() {
   const navigation = useNavigation();
   return (
-    <SafeAreaView className="flex-1 bg-background">
-      <View className="flex flex-col px-6 py-4">
+    <SafeAreaView edges={["top"]} className="flex-1 bg-background">
+      <View className="flex flex-col px-4 py-4">
         <View className="flex flex-row items-center py-2 gap-3">
           <TouchableOpacity
             onPress={() => {

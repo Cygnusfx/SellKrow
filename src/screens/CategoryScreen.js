@@ -25,6 +25,7 @@ export default function CategoryScreen() {
     bike: require("../../assets/bike.png"),
     appliances: require("../../assets/appliances.png"),
     furniture: require("../../assets/furniture.png"),
+    clothing: require("../../assets/clothings.png"),
   };
   const ItemsDetails = [
     {
@@ -46,10 +47,10 @@ export default function CategoryScreen() {
       icon: "appliances",
     },
     { id: 7, title: "Furniture", icon: "furniture" },
-    // { id: 8, title: "See all", icon: "car" },
+    { id: 8, title: "Clothing", icon: "clothing" },
   ];
   return (
-    <SafeAreaView className="flex-1 bg-background">
+    <SafeAreaView edges={["top"]} className="flex-1 bg-background">
       <FlatList
         showsVerticalScrollIndicator={false}
         numColumns={2}
@@ -63,6 +64,12 @@ export default function CategoryScreen() {
                 navigation.navigate("BikesScreen");
               else if (item.title === "Appliances")
                 navigation.navigate("ElectronicsScreen");
+              else if (item.title === "Furniture")
+                navigation.navigate("FurnitureScreen");
+              else if (item.title === "Clothing")
+                navigation.navigate("ClothingScreen");
+              else if (item.title === "Gaming")
+                navigation.navigate("GamingScreen");
               else
                 navigation.navigate("DetailsScreen", {
                   itemData: item,

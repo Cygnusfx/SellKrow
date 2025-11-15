@@ -19,6 +19,7 @@ import Accessories from "../components/Mobiles/Accessories";
 import Tablets from "../components/Mobiles/Tablets";
 import MotorcyclesInfo from "../components/Bikes/MotorcyclesInfo";
 import BicyclesInfo from "../components/Bikes/BicyclesInfo";
+import GamingInfo from "../components/GamingInfo";
 
 export default function DetailsScreen({ route }) {
   const { itemData, context } = route.params;
@@ -28,15 +29,20 @@ export default function DetailsScreen({ route }) {
   const [data, setData] = useState({});
   const [adData, setAdData] = useState({});
 
-  const completeData = { ...data, ...adData };
+  const completeData = {
+    ...data,
+    adData: { ...adData },
+    subcategory: itemData.title,
+    category: context,
+  };
   const isValid = Object.values(completeData).every((value) => value !== "");
   const handleSubmit = () => {
     console.log("Complete Data Submitted:", completeData);
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-background">
-      <View className="flex-1 flex-col px-6 py-4 gap-4 ">
+    <SafeAreaView edges={["top"]} className="flex-1 bg-background">
+      <View className="flex-1 flex-col px-4 py-4 gap-4 ">
         <View className="flex flex-row items-center py-2 gap-3">
           <TouchableOpacity
             onPress={() => {
@@ -80,18 +86,22 @@ export default function DetailsScreen({ route }) {
             {context === "Mobiles" && itemData.title === "Tablets" && (
               <Tablets tabletDataInfo={setData} />
             )}
+            {/* Gaming */}
+            {context === "Gaming" && itemData.title === "Consoles" && (
+              <GamingInfo gamingDataInfo={setData} />
+            )}
             <AdInfo adDataInfo={setAdData} />
           </View>
         </ScrollView>
         <TouchableHighlight
           disabled={!isValid}
           onPress={() => {
-            // navigation.navigate("PreviewAd", { itemData: itemData });
+            navigation.navigate("ImageScreen", { itemData: completeData });
             handleSubmit();
           }}
-          className={`rounded-xl p-4 ${isValid ? "bg-listBut" : "bg-gray-500"} items-center justify-center absolute bottom-4 left-6 right-6`}
+          className={`rounded-full p-4 ${isValid ? "bg-listBut" : "bg-gray-500"} items-center justify-center absolute bottom-4 left-6 right-6`}
         >
-          <Text className="text-white text-xl font-medium">Preview Ad</Text>
+          <Text className="text-white text-lg font-medium">Next</Text>
         </TouchableHighlight>
       </View>
     </SafeAreaView>

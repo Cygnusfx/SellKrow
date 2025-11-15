@@ -6,6 +6,9 @@ import DetailsScreen from "../screens/DetailsScreen";
 import MobilesCategoryScreen from "../screens/MobilesCategoryScreen";
 import BikesCategoryScreen from "../screens/BikesCategoryScreen";
 import ElectronicsScreen from "../screens/ElectronicsScreen";
+import FurnitureCategoryScreen from "../screens/FurnitureCategoryScreen";
+import ClothingCategoryScreen from "../screens/ClothingCategoryScreen";
+import GamingCategoryScreen from "../screens/GamingCategoryScreen";
 
 export default function CategoryStack() {
   const Stack = createStackNavigator();
@@ -13,6 +16,7 @@ export default function CategoryStack() {
     <Stack.Navigator
       screenOptions={{
         headerShown: false,
+        animation: "slide_from_right",
       }}
     >
       <Stack.Screen name="CategoryScreen" component={CategoryScreen} />
@@ -20,6 +24,12 @@ export default function CategoryStack() {
       <Stack.Screen name="MobilesScreen" component={MobilesCategoryScreen} />
       <Stack.Screen name="BikesScreen" component={BikesCategoryScreen} />
       <Stack.Screen name="ElectronicsScreen" component={ElectronicsScreen} />
+      <Stack.Screen
+        name="FurnitureScreen"
+        component={FurnitureCategoryScreen}
+      />
+      <Stack.Screen name="ClothingScreen" component={ClothingCategoryScreen} />
+      <Stack.Screen name="GamingScreen" component={GamingCategoryScreen} />
     </Stack.Navigator>
   );
 }

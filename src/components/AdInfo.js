@@ -4,12 +4,12 @@ import { TextInput } from "react-native-paper";
 
 export default function AdInfo({ adDataInfo }) {
   const [adData, setAdData] = useState({
-    title: "",
+    adTitle: "",
     description: "",
   });
 
   const handleInputChange = (field, value) => {
-    setAdData({ ...adData, [field]: value });
+    setAdData({ ...adData, [field]: value?.trim() });
   };
   useEffect(() => {
     adDataInfo(adData);
@@ -20,8 +20,8 @@ export default function AdInfo({ adDataInfo }) {
       <TextInput
         label="List title..."
         mode="flat" // use "outlined" if you prefer a boxed look
-        value={adData.title}
-        onChangeText={(text) => handleInputChange("title", text)}
+        value={adData.adTitle}
+        onChangeText={(text) => handleInputChange("adTitle", text)}
         numberOfLines={1}
         textColor="#ffffff"
         style={{

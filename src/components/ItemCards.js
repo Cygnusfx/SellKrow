@@ -5,14 +5,16 @@ import SimpleLineIcons from "@expo/vector-icons/SimpleLineIcons";
 
 export default function ItemCards() {
   const { height, width } = Dimensions.get("window");
+  const cardWidth = width * 0.45;
+  const newHeight = (cardWidth / 4) * 6;
   return (
     <View
-      style={{ height: 300, width: width * 0.45 }}
+      style={{ height: newHeight, width: cardWidth }}
       className="flex flex-col bg-card rounded-lg overflow-hidden"
     >
-      <View style={{ height: 160 }} className="bg-black"></View>
+      <View style={{ height: newHeight / 1.9 }} className="bg-black"></View>
       <View
-        style={{ height: 140 }}
+        style={{ height: newHeight - newHeight / 1.9 }}
         className="px-4 py-4 flex flex-col justify-between"
       >
         <View className="flex flex-row items-baseline">
@@ -25,9 +27,9 @@ export default function ItemCards() {
           </Text>
           <Text className="text-white text-md leading-5">2024-10000km</Text>
         </View>
-        <View className="flex flex-row items-center gap-2">
+        <View className="flex flex-row items-center gap-1">
           <SimpleLineIcons name="location-pin" size={14} color="#969696" />
-          <Text className="text-location text-md">Dilshad Garden, Delhi</Text>
+          <Text className="text-location text-xs">Dilshad Garden, Delhi</Text>
         </View>
       </View>
     </View>

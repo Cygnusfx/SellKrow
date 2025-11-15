@@ -7,8 +7,8 @@ export default function ListingScreen() {
   const { width, height } = Dimensions.get("window");
 
   return (
-    <SafeAreaView className="flex-1 bg-background">
-      <View className="flex flex-col px-6 py-4 gap-4">
+    <SafeAreaView edges={["top"]} className="flex-1 bg-background">
+      <View className="flex flex-col px-4 py-4 gap-4">
         <View className="flex flex-row items-center py-2 gap-3">
           <Text className="text-white text-4xl font-regular">My Listings</Text>
         </View>

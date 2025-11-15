@@ -16,8 +16,8 @@ export default function ProfileScreen() {
   const navigation = useNavigation();
   const { width, height } = Dimensions.get("window");
   return (
-    <SafeAreaView className="flex-1 bg-background">
-      <View className="flex flex-col px-6 py-4">
+    <SafeAreaView edges={["top"]} className="flex-1 bg-background">
+      <View className="flex flex-col px-4 py-4">
         <View className="py-2">
           <Text className="text-white text-4xl font-regular">Profile</Text>
         </View>
