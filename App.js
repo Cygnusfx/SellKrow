@@ -1,20 +1,42 @@
 import { NavigationContainer } from "@react-navigation/native";
 import "./global.css";
-import { StatusBar } from "expo-status-bar";
-import { StyleSheet, Text, View } from "react-native";
+import { useState } from "react";
+import { Text } from "react-native";
+import { useFonts } from "expo-font";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import StackNavigator from "./src/layouts/StackNavigator";
+import AuthStack from "./src/layouts/AuthStack";
 import { Provider as PaperProvider, MD3DarkTheme } from "react-native-paper";
+import { AuthProvider, useAuth } from "./src/context/AuthContext";
 
-export default function App() {
+function RootNavigator() {
+  const { user } = useAuth();
+  const [fontsLoaded] = useFonts({
+    Poppins: require("./assets/fonts/Poppins-Regular.ttf"),
+    PoppinsMedium: require("./assets/fonts/Poppins-Medium.ttf"),
+    PoppinsSemiBold: require("./assets/fonts/Poppins-SemiBold.ttf"),
+    PoppinsBold: require("./assets/fonts/Poppins-Bold.ttf"),
+  });
+  if (Text.defaultProps == null) {
+    Text.defaultProps = {};
+  }
+  Text.defaultProps.style = { fontFamily: "Poppins" };
+
   return (
     <NavigationContainer>
       <SafeAreaProvider>
         <PaperProvider theme={MD3DarkTheme}>
-          <StatusBar style="light" />
-          <StackNavigator />
+          {user ? <StackNavigator /> : <AuthStack />}
         </PaperProvider>
       </SafeAreaProvider>
     </NavigationContainer>
+  );
+}
+
+export default function App() {
+  return (
+    <AuthProvider>
+      <RootNavigator />
+    </AuthProvider>
   );
 }

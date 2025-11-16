@@ -6,6 +6,7 @@ import {
   Image,
 } from "react-native";
 import React from "react";
+import AppText from "../components/AppText";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { ChevronRight, MoveLeft } from "lucide-react-native";
 import { useNavigation } from "@react-navigation/native";
@@ -46,7 +47,7 @@ export default function BikesCategoryScreen() {
           >
             <MoveLeft size={40} color="white" strokeWidth={1.5} />
           </TouchableOpacity>
-          <Text className="text-white text-3xl font-medium">Bikes</Text>
+          <AppText className="text-white text-2xl font-medium">Bikes</AppText>
         </View>
         <View className="mt-0">
           {ItemsDetails.map((category, index) => (
@@ -68,11 +69,11 @@ export default function BikesCategoryScreen() {
                         className={category.size}
                       />
                     </View>
-                    <Text className="text-white text-xl font-regular">
+                    <AppText className="text-white text-lg font-regular">
                       {category.title}
-                    </Text>
+                    </AppText>
                   </View>
-                  <ChevronRight size={24} color="white" strokeWidth={1.2} />
+                  <ChevronRight size={24} color="white" strokeWidth={1.5} />
                 </View>
               </TouchableOpacity>
               <View style={{ height: 1, backgroundColor: "#808080" }}></View>

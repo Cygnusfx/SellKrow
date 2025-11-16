@@ -1,5 +1,6 @@
 import { View, Text, TouchableHighlight, TouchableOpacity } from "react-native";
 import React from "react";
+import AppText from "../components/AppText";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { MoveLeft } from "lucide-react-native";
 import { useNavigation } from "@react-navigation/native";
@@ -18,7 +19,7 @@ export default function MyOrdersScreen() {
           >
             <MoveLeft size={40} color="white" strokeWidth={1.5} />
           </TouchableOpacity>
-          <Text className="text-white text-3xl font-medium">My Orders</Text>
+          <AppText className="text-white text-2xl font-medium">My Orders</AppText>
         </View>
       </View>
     </SafeAreaView>

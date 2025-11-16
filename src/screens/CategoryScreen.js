@@ -7,6 +7,7 @@ import {
   TouchableOpacity,
 } from "react-native";
 import React from "react";
+import AppText from "../components/AppText";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { CarFront, MoveLeft } from "lucide-react-native";
 import { useNavigation } from "@react-navigation/native";
@@ -84,26 +85,26 @@ export default function CategoryScreen() {
               {/* <View className="w-16 h-16 rounded-full flex items-center justify-center"> */}
               <Image source={icons[item.icon]} className="w-16 h-16" />
               {/* </View> */}
-              <Text className="text-white text-lg font-regular">
+              <AppText className="text-white text-lg font-regular">
                 {item.title}
-              </Text>
+              </AppText>
             </View>
           </TouchableOpacity>
         )} // how each item should look
         keyExtractor={(item) => item.id} // unique key for each item
         contentContainerStyle={{
-          gap: 14,
+          gap: 7,
           paddingHorizontal: 14,
           paddingVertical: 14,
         }}
         columnWrapperStyle={{
-          gap: 14,
+          gap: 7,
         }}
         ListHeaderComponent={
           <View>
-            <Text className="text-white text-3xl font-regular px-2 mb-4">
+            <AppText className="text-white text-2xl font-regular px-2 mb-4">
               What are you selling?
-            </Text>
+            </AppText>
           </View>
         }
       />

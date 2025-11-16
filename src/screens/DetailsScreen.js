@@ -9,6 +9,7 @@ import {
   ScrollView,
 } from "react-native";
 import React, { useState } from "react";
+import AppText from "../components/AppText";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useNavigation } from "@react-navigation/native";
 import { MoveLeft } from "lucide-react-native";
@@ -31,9 +32,9 @@ export default function DetailsScreen({ route }) {
 
   const completeData = {
     ...data,
-    adData: { ...adData },
-    subcategory: itemData.title,
-    category: context,
+    adData: { ...adData, category: context, subcategory: itemData.title },
+    // subcategory: itemData.title,
+    // category: context,
   };
   const isValid = Object.values(completeData).every((value) => value !== "");
   const handleSubmit = () => {
@@ -52,7 +53,7 @@ export default function DetailsScreen({ route }) {
           >
             <MoveLeft size={40} color="white" strokeWidth={1.5} />
           </TouchableOpacity>
-          <Text className="text-white text-3xl font-medium">Details</Text>
+          <AppText className="text-white text-2xl font-medium">Details</AppText>
         </View>
         <ScrollView
           showsVerticalScrollIndicator={false}
@@ -99,9 +100,9 @@ export default function DetailsScreen({ route }) {
             navigation.navigate("ImageScreen", { itemData: completeData });
             handleSubmit();
           }}
-          className={`rounded-full p-4 ${isValid ? "bg-listBut" : "bg-gray-500"} items-center justify-center absolute bottom-4 left-6 right-6`}
+          className={`rounded-full mb-5 p-4 ${isValid ? "bg-listBut" : "bg-gray-500"} items-center justify-center absolute bottom-4 left-6 right-6`}
         >
-          <Text className="text-white text-lg font-medium">Next</Text>
+          <AppText className="text-white text-lg font-medium">Next</AppText>
         </TouchableHighlight>
       </View>
     </SafeAreaView>

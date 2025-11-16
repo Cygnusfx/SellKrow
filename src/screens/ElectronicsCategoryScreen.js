@@ -7,11 +7,12 @@ import {
   FlatList,
 } from "react-native";
 import React from "react";
+import AppText from "../components/AppText";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { ChevronRight, MoveLeft } from "lucide-react-native";
 import { useNavigation } from "@react-navigation/native";
 
-export default function ElectronicsScreen() {
+export default function ElectronicsCategoryScreen() {
   const navigation = useNavigation();
 
   const icons = {
@@ -60,9 +61,9 @@ export default function ElectronicsScreen() {
           >
             <MoveLeft size={40} color="white" strokeWidth={1.5} />
           </TouchableOpacity>
-          <Text className="text-white text-3xl font-medium">
+          <AppText className="text-white text-2xl font-medium">
             Electronics & Appliances
-          </Text>
+          </AppText>
         </View>
         <View className="pb-20">
           <FlatList
@@ -70,6 +71,9 @@ export default function ElectronicsScreen() {
             numColumns={1}
             data={ItemsDetails} // array of items
             keyExtractor={(item) => item.id}
+            contentContainerStyle={{
+              paddingBottom: 40,
+            }}
             renderItem={({ item }) => (
               <View className="flex flex-col gap-1">
                 <TouchableOpacity
@@ -89,14 +93,18 @@ export default function ElectronicsScreen() {
                           className={`w-11 h-11`}
                         />
                       </View>
-                      <Text className="text-white text-xl font-regular">
+                      <AppText className="text-white text-lg font-regular">
                         {item.title}
-                      </Text>
+                      </AppText>
                     </View>
-                    <ChevronRight size={24} color="white" strokeWidth={1.2} />
+                    <ChevronRight size={24} color="white" strokeWidth={1.5} />
                   </View>
                 </TouchableOpacity>
-                <View style={{ height: 1, backgroundColor: "#808080" }}></View>
+                {item.id !== ItemsDetails.length && (
+                  <View
+                    style={{ height: 1, backgroundColor: "#808080" }}
+                  ></View>
+                )}
               </View>
             )}
           />

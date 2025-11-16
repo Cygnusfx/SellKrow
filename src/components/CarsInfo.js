@@ -2,6 +2,7 @@ import { View, Text, Dimensions, ScrollView } from "react-native";
 import React, { useEffect, useState } from "react";
 import { Chip, TextInput } from "react-native-paper";
 import ModalInfo from "./ModalInfo";
+import AppText from "./AppText";
 
 export default function CarsInfo({ carDataInfo }) {
   const { height, width } = Dimensions.get("window");
@@ -135,7 +136,7 @@ export default function CarsInfo({ carDataInfo }) {
           }
         />
         <View className="flex flex-col gap-4">
-          <Text className="text-white text-lg">Transmission *</Text>
+          <AppText className="text-white text-lg">Transmission *</AppText>
           <View className="flex flex-row gap-4">
             <Chip
               onPress={() => {

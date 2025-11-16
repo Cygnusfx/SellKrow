@@ -6,6 +6,7 @@ import {
   Touchable,
   TouchableOpacity,
 } from "react-native";
+import AppText from "../components/AppText";
 import React, { useState } from "react";
 import { MoveLeft, Plus } from "lucide-react-native";
 import { useNavigation } from "@react-navigation/native";
@@ -42,7 +43,7 @@ export default function ChocoButtons({ title, icon, index }) {
           )}
         </View>
       </TouchableOpacity>
-      <Text className="text-white text-sm">{title}</Text>
+      <AppText className="text-white text-sm">{title}</AppText>
     </View>
   );
 }

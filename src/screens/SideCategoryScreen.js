@@ -6,6 +6,7 @@ import {
   Dimensions,
 } from "react-native";
 import React from "react";
+import AppText from "../components/AppText";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { MoveLeft } from "lucide-react-native";
 import { useNavigation } from "@react-navigation/native";
@@ -22,7 +23,7 @@ export default function SideCategoryScreen({ route }) {
     { id: 0, title: "Cars", icon: "car" },
     { id: 1, title: "Properties", icon: "property" },
     { id: 3, title: "Mobiles", icon: "mobile" },
-    { id: 4, title: "Consoles", icon: "console" },
+    { id: 4, title: "Gaming", icon: "console" },
     { id: 5, title: "Bikes", icon: "bike" },
     { id: 6, title: "Appliances", icon: "appliance" },
     { id: 7, title: "Furniture", icon: "furniture" },
@@ -31,7 +32,7 @@ export default function SideCategoryScreen({ route }) {
     car: require("../../assets/car.png"),
     property: require("../../assets/property.png"),
     mobile: require("../../assets/phone.png"),
-    console: require("../../assets/consoles.png"),
+    console: require("../../assets/gaming.png"),
     bike: require("../../assets/bike.png"),
     appliance: require("../../assets/appliances.png"),
     furniture: require("../../assets/sofa.png"),
@@ -52,16 +53,22 @@ export default function SideCategoryScreen({ route }) {
           >
             <MoveLeft size={40} color="white" strokeWidth={1.5} />
           </TouchableOpacity>
-          <Text className="text-white text-3xl font-medium">Category</Text>
+          <AppText
+            style={{ fontFamily: "PoppinsMedium" }}
+            className="text-white text-2xl"
+          >
+            Category
+          </AppText>
         </View>
         <View className="flex flex-row">
-          <View style={{ height: height, width: width * 0.2 }}>
+          <View style={{ height: height, width: width * 0.25 }}>
             <FlatList
               showsVerticalScrollIndicator={false}
               numColumns={1}
               data={tabData} // array of items
               contentContainerStyle={{
                 paddingBottom: 400,
+                paddingHorizontal: 0,
               }}
               renderItem={({ item, index }) => (
                 <SideButtons
@@ -77,7 +84,7 @@ export default function SideCategoryScreen({ route }) {
             />
           </View>
           <View
-            style={{ height: height, width: width * 0.8 }}
+            style={{ height: height, width: width * 0.75 }}
             className=" bg-card2"
           ></View>
 

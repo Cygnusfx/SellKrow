@@ -5,7 +5,7 @@ import CategoryScreen from "../screens/CategoryScreen";
 import DetailsScreen from "../screens/DetailsScreen";
 import MobilesCategoryScreen from "../screens/MobilesCategoryScreen";
 import BikesCategoryScreen from "../screens/BikesCategoryScreen";
-import ElectronicsScreen from "../screens/ElectronicsScreen";
+import ElectronicsScreen from "../screens/ElectronicsCategoryScreen";
 import FurnitureCategoryScreen from "../screens/FurnitureCategoryScreen";
 import ClothingCategoryScreen from "../screens/ClothingCategoryScreen";
 import GamingCategoryScreen from "../screens/GamingCategoryScreen";

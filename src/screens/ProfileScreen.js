@@ -1,4 +1,5 @@
 import { View, Text, Dimensions, TouchableHighlight } from "react-native";
+import AppText from "../components/AppText";
 import React from "react";
 import Feather from "@expo/vector-icons/Feather";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -11,15 +12,20 @@ import {
   Shield,
 } from "lucide-react-native";
 import { useNavigation } from "@react-navigation/native";
+import { useAuth } from "../context/AuthContext";
 
 export default function ProfileScreen() {
   const navigation = useNavigation();
   const { width, height } = Dimensions.get("window");
+  const { user } = useAuth();
+  console.log("User in ProfileScreen:", user);
+
+
   return (
     <SafeAreaView edges={["top"]} className="flex-1 bg-background">
       <View className="flex flex-col px-4 py-4">
         <View className="py-2">
-          <Text className="text-white text-4xl font-regular">Profile</Text>
+          <AppText className="text-white text-4xl font-regular">Profile</AppText>
         </View>
         <View
           //   style={{ width: width * 0.9 }}
@@ -31,17 +37,19 @@ export default function ProfileScreen() {
           ></View>
           <View style={{ width: width * 0.6 }} className="flex flex-col">
             <View className="flex flex-row justify-between items-center">
-              <Text className="text-white text-2xl font-regular">John Doe</Text>
+              <AppText className="text-white text-2xl font-regular">
+                {user?.authorName}
+              </AppText>
               <View className="flex justify-center items-center p-2 bg-interactButton rounded-xl border border-stroke">
                 <Pen size={18} color="white" strokeWidth={1.5} />
               </View>
             </View>
-            <Text
+            <AppText
               style={{ width: width * 0.5 }}
-              className="text-location text-lg font-regular leading-6"
+              className="text-location text-md font-regular leading-5"
             >
-              Describe what you are selling...
-            </Text>
+              {user?.description || "Describe what you are selling..."}
+            </AppText>
           </View>
         </View>
         <View className="flex flex-col gap-1 mt-6">
@@ -53,12 +61,12 @@ export default function ProfileScreen() {
           >
             <View className="flex flex-row justify-between items-center gap-4 py-5 px-2">
               <View className="flex flex-row items-center gap-4">
-                <Box size={50} color="white" strokeWidth={1.2} />
-                <Text className="text-white text-2xl font-regular">
+                <Box size={50} color="white" strokeWidth={1.5} />
+                <AppText className="text-white text-2xl font-regular">
                   My Orders
-                </Text>
+                </AppText>
               </View>
-              <ChevronRight size={24} color="white" strokeWidth={1.2} />
+              <ChevronRight size={24} color="white" strokeWidth={1.5} />
             </View>
           </TouchableHighlight>
           <View style={{ height: 1, backgroundColor: "#808080" }}></View>
@@ -70,12 +78,12 @@ export default function ProfileScreen() {
           >
             <View className="flex flex-row justify-between items-center gap-4 py-5 px-2">
               <View className="flex flex-row items-center gap-4">
-                <Heart size={50} color="white" strokeWidth={1.2} />
-                <Text className="text-white text-2xl font-regular">
+                <Heart size={50} color="white" strokeWidth={1.5} />
+                <AppText className="text-white text-2xl font-regular">
                   Whishlist
-                </Text>
+                </AppText>
               </View>
-              <ChevronRight size={24} color="white" strokeWidth={1.2} />
+              <ChevronRight size={24} color="white" strokeWidth={1.5} />
             </View>
           </TouchableHighlight>
           <View style={{ height: 1, backgroundColor: "#808080" }}></View>
@@ -87,12 +95,12 @@ export default function ProfileScreen() {
           >
             <View className="flex flex-row justify-between items-center gap-4 py-5 px-2">
               <View className="flex flex-row items-center gap-4">
-                <Settings size={50} color="white" strokeWidth={1.2} />
-                <Text className="text-white text-2xl font-regular">
+                <Settings size={50} color="white" strokeWidth={1.5} />
+                <AppText className="text-white text-2xl font-regular">
                   Settings
-                </Text>
+                </AppText>
               </View>
-              <ChevronRight size={24} color="white" strokeWidth={1.2} />
+              <ChevronRight size={24} color="white" strokeWidth={1.5} />
             </View>
           </TouchableHighlight>
           <View style={{ height: 1, backgroundColor: "#808080" }}></View>
@@ -104,12 +112,12 @@ export default function ProfileScreen() {
           >
             <View className="flex flex-row justify-between items-center gap-4 py-5 px-2">
               <View className="flex flex-row items-center gap-4">
-                <Shield size={50} color="white" strokeWidth={1.2} />
-                <Text className="text-white text-2xl font-regular">
+                <Shield size={50} color="white" strokeWidth={1.5} />
+                <AppText className="text-white text-2xl font-regular">
                   Help & Support
-                </Text>
+                </AppText>
               </View>
-              <ChevronRight size={24} color="white" strokeWidth={1.2} />
+              <ChevronRight size={24} color="white" strokeWidth={1.5} />
             </View>
           </TouchableHighlight>
           <View style={{ height: 1, backgroundColor: "#808080" }}></View>

@@ -1,6 +1,7 @@
 import { View, Text } from "react-native";
 import React, { useEffect, useState } from "react";
 import { TextInput } from "react-native-paper";
+import AppText from "../components/AppText";
 
 export default function AdInfo({ adDataInfo }) {
   const [adData, setAdData] = useState({
@@ -9,14 +10,14 @@ export default function AdInfo({ adDataInfo }) {
   });
 
   const handleInputChange = (field, value) => {
-    setAdData({ ...adData, [field]: value?.trim() });
+    setAdData({ ...adData, [field]: value });
   };
   useEffect(() => {
     adDataInfo(adData);
   }, [adData]);
   return (
     <View style={{ width: "100%" }} className="flex flex-col gap-6">
-      <Text className="text-white mt-2">Your Listing Details*</Text>
+      <AppText className="text-white mt-2">Your Listing Details*</AppText>
       <TextInput
         label="List title..."
         mode="flat" // use "outlined" if you prefer a boxed look

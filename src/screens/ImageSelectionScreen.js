@@ -1,5 +1,6 @@
 import { View, Text, TouchableOpacity, TouchableHighlight } from "react-native";
 import React from "react";
+import AppText from "../components/AppText";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { MoveLeft } from "lucide-react-native";
 import { useNavigation } from "@react-navigation/native";
@@ -25,7 +26,7 @@ export default function ImageSelectionScreen({ route }) {
           >
             <MoveLeft size={40} color="white" strokeWidth={1.5} />
           </TouchableOpacity>
-          <Text className="text-white text-3xl font-medium">Select Images</Text>
+          <AppText className="text-white text-2xl font-medium">Select Images</AppText>
         </View>
         <TouchableHighlight
           disabled={!isValid}
@@ -35,7 +36,7 @@ export default function ImageSelectionScreen({ route }) {
           }}
           className={`rounded-full p-4 ${isValid ? "bg-listBut" : "bg-gray-500"} items-center justify-center absolute bottom-4 left-6 right-6`}
         >
-          <Text className="text-white text-lg font-medium">Next</Text>
+          <AppText className="text-white text-lg font-medium">Next</AppText>
         </TouchableHighlight>
       </View>
     </SafeAreaView>

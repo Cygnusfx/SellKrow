@@ -1,4 +1,5 @@
 import { View, Text, TouchableHighlight, TouchableOpacity } from "react-native";
+import AppText from "../components/AppText";
 import React from "react";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { MoveLeft } from "lucide-react-native";
@@ -18,7 +19,7 @@ export default function WhishlistScreen() {
           >
             <MoveLeft size={40} color="white" strokeWidth={1.5} />
           </TouchableOpacity>
-          <Text className="text-white text-3xl font-medium">Wishlist</Text>
+          <AppText style={{ fontFamily: "PoppinsMedium" }} className="text-white text-2xl">Wishlist</AppText>
         </View>
       </View>
     </SafeAreaView>

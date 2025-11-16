@@ -1,6 +1,7 @@
 import { View, Text, Dimensions } from "react-native";
 import React, { useEffect, useState } from "react";
 import { Chip, TextInput } from "react-native-paper";
+import AppText from "../../components/AppText";
 
 export default function Accessories({ accessoriesDataInfo }) {
   const { height, width } = Dimensions.get("window");
@@ -23,7 +24,7 @@ export default function Accessories({ accessoriesDataInfo }) {
         className="flex flex-col justify-center gap-6"
       >
         <View className="flex flex-col gap-4">
-          <Text className="text-white text-lg">Type *</Text>
+          <AppText className="text-white text-lg">Type *</AppText>
           <View className="flex flex-row gap-4">
             <Chip
               onPress={() => {

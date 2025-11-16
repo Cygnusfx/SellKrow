@@ -10,7 +10,7 @@ import {
   Modal,
 } from "react-native";
 import * as Location from "expo-location";
-
+import AppText from "../components/AppText";
 import React, { useEffect, useState } from "react";
 import { SafeAreaView } from "react-native-safe-area-context";
 import MapView, {

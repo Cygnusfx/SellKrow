@@ -8,9 +8,9 @@ import {
   TouchableWithoutFeedback,
 } from "react-native";
 import React, { useState } from "react";
+import AppText from "../components/AppText";
 import { MoveLeft, Plus } from "lucide-react-native";
 import { useNavigation } from "@react-navigation/native";
-
 
 export default function SideButtons({
   title,
@@ -21,7 +21,7 @@ export default function SideButtons({
 }) {
   const navigation = useNavigation();
   const { width, height } = Dimensions.get("window");
-  const newWidth = width * 0.2;
+  const newWidth = width * 0.25;
   const newHeight = (newWidth / 4) * 5;
 
   //   console.log(
@@ -37,7 +37,7 @@ export default function SideButtons({
         }}
       >
         <View
-          className={`${selectedIndex === index ? "bg-card2" : ""} items-center justify-center flex flex-col gap-2`}
+          className={`${selectedIndex === index ? "bg-card2" : ""} items-center justify-center flex flex-col gap-2 `}
           style={{ width: newWidth, height: newHeight }}
         >
           {title === "See all" ? (
@@ -45,13 +45,14 @@ export default function SideButtons({
           ) : (
             <Image source={icon} className="w-12 h-12" />
           )}
-          <Text className="text-white text-sm">{title}</Text>
+          <AppText className="text-white text-sm">{title}</AppText>
         </View>
       </TouchableWithoutFeedback>
+
       <View
         style={{
           height: 1,
-          width: newWidth * 0.7,
+          width: newWidth * 0.8,
           alignSelf: "center",
           backgroundColor: "#808080",
         }}

@@ -6,6 +6,7 @@ import {
   ActivityIndicator,
 } from "react-native";
 import React, { useEffect, useState } from "react";
+import AppText from "../components/AppText";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { ChevronRight, LocateFixed, MoveLeft } from "lucide-react-native";
 import { useNavigation } from "@react-navigation/native";
@@ -76,13 +77,13 @@ export default function SelectLocationScreen({ route }) {
           >
             <MoveLeft size={40} color="white" strokeWidth={1.5} />
           </TouchableOpacity>
-          <Text className="text-white text-3xl font-medium">
+          <AppText style={{ fontFamily: "PoppinsMedium" }} className="text-white text-2xl">
             Select Location
-          </Text>
+          </AppText>
         </View>
-        <Text className="text-location text-md font-regular">
+        <AppText style={{ fontFamily: "PoppinsRegular" }} className="text-location text-md">
           Click the button below to use your current location.
-        </Text>
+        </AppText>
         <View className="items-center">
           {loading ? (
             <View
@@ -100,9 +101,9 @@ export default function SelectLocationScreen({ route }) {
               <View className="flex flex-row items-center justify-between gap-3">
                 <View className="flex flex-row items-center gap-3">
                   <LocateFixed size={24} color="white" strokeWidth={1.2} />
-                  <Text className="text-white text-lg font-regular">
+                  <AppText style={{ fontFamily: "PoppinsMedium" }} className="text-white text-lg">
                     Use Current Location
-                  </Text>
+                  </AppText>
                 </View>
                 <ChevronRight size={24} color="white" strokeWidth={1.2} />
               </View>
@@ -110,14 +111,14 @@ export default function SelectLocationScreen({ route }) {
           )}
         </View>
         <View className="flex flex-col gap-1 mt-4">
-          <Text className="text-location text-md font-regular">
+          <AppText style={{ fontFamily: "PoppinsMedium" }} className="text-location text-md">
             Your Current Address:{" "}
-          </Text>
-          <Text className="text-white text-lg font-regular">
+          </AppText>
+          <AppText style={{ fontFamily: "PoppinsMedium" }} className="text-white text-lg">
             {address
               ? `${address.name ? address.name + ", " : ""}${address.district ? address.district + ", " : ""}${address.street ? address.street + ", " : ""}${address.city ? address.city + ", " : ""}${address.region ? address.region + ", " : ""}${address.postalCode ? address.postalCode + ", " : ""}${address.country ? address.country : ""}`
               : "No address selected yet."}
-          </Text>
+          </AppText>
         </View>
 
         {/* Bottom Next Button */}
@@ -129,7 +130,7 @@ export default function SelectLocationScreen({ route }) {
           }}
           className={`rounded-full p-4 ${isValid ? "bg-listBut" : "bg-gray-500"} items-center justify-center absolute bottom-4 left-6 right-6`}
         >
-          <Text className="text-white text-lg font-medium">Confirm</Text>
+          <AppText style={{ fontFamily: "PoppinsMedium" }} className="text-white text-lg">Confirm</AppText>
         </TouchableHighlight>
       </View>
     </SafeAreaView>

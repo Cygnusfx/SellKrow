@@ -1,5 +1,6 @@
 import { View, Text, TouchableHighlight, TouchableOpacity } from "react-native";
 import React from "react";
+import AppText from "../components/AppText";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { ChevronRight, MoveLeft } from "lucide-react-native";
 import { useNavigation } from "@react-navigation/native";
@@ -18,9 +19,9 @@ export default function SettingsScreen() {
           >
             <MoveLeft size={40} color="white" strokeWidth={1.5} />
           </TouchableOpacity>
-          <Text className="text-white text-3xl font-medium">Settings</Text>
+          <AppText style={{ fontFamily: "PoppinsMedium" }} className="text-white text-2xl">Settings</AppText>
         </View>
-        <View className="flex flex-col gap-1 mt-6">
+        <View className="flex flex-col gap-1 mt-0">
           {/* <View style={{ height: 1, backgroundColor: "#808080" }}></View> */}
           <TouchableHighlight
             onPress={() => {
@@ -31,9 +32,9 @@ export default function SettingsScreen() {
             <View className="flex flex-row justify-between items-center gap-4 py-5 px-2">
               <View className="flex flex-row items-center gap-4">
                 {/* <Heart size={50} color="white" strokeWidth={1.2} /> */}
-                <Text className="text-white text-2xl font-regular">
+                <AppText style={{ fontFamily: "PoppinsMedium" }} className="text-white text-lg">
                   Change Password
-                </Text>
+                </AppText>
               </View>
               <ChevronRight size={24} color="white" strokeWidth={1.2} />
             </View>
@@ -48,7 +49,7 @@ export default function SettingsScreen() {
             <View className="flex flex-row justify-between items-center gap-4 py-5 px-2">
               <View className="flex flex-row items-center gap-4">
                 {/* <Settings size={50} color="white" strokeWidth={1.2} /> */}
-                <Text className="text-white text-2xl font-regular">Logout</Text>
+                <AppText style={{ fontFamily: "PoppinsMedium" }} className="text-white text-lg">Logout</AppText>
               </View>
               {/* <ChevronRight size={24} color="white" strokeWidth={1.2} /> */}
             </View>
@@ -63,9 +64,9 @@ export default function SettingsScreen() {
             <View className="flex flex-row justify-between items-center gap-4 py-5 px-2">
               <View className="flex flex-row items-center gap-4">
                 {/* <Shield size={50} color="white" strokeWidth={1.2} /> */}
-                <Text className="text-red-500 text-2xl font-regular">
+                <AppText style={{ fontFamily: "PoppinsMedium" }} className="text-red-500 text-lg">
                   Delete Account
-                </Text>
+                </AppText>
               </View>
               {/* <ChevronRight size={24} color="white" strokeWidth={1.2} /> */}
             </View>

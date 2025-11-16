@@ -8,21 +8,24 @@ import {
   TouchableOpacity,
 } from "react-native";
 import React from "react";
+import AppText from "../components/AppText";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Feather } from "@expo/vector-icons";
 import ChocoButtons from "../components/ChocoButtons.js";
 import ItemCards from "../components/ItemCards.js";
 import { Bell, ChevronRight, MessageCircle } from "lucide-react-native";
 import { useNavigation } from "@react-navigation/native";
+import { useAuth } from "../context/AuthContext.js";
 
 export default function HomeScreen() {
   const { width, height } = Dimensions.get("window");
   const navigation = useNavigation();
+  const { logout } = useAuth();
   const tabData = [
     { id: 0, title: "Cars", icon: "car" },
     { id: 1, title: "Properties", icon: "property" },
     { id: 3, title: "Mobiles", icon: "mobile" },
-    { id: 4, title: "Consoles", icon: "console" },
+    { id: 4, title: "Gaming", icon: "console" },
     { id: 5, title: "Bikes", icon: "bike" },
     { id: 6, title: "Appliances", icon: "appliance" },
     { id: 7, title: "Furniture", icon: "furniture" },
@@ -32,7 +35,7 @@ export default function HomeScreen() {
     car: require("../../assets/car.png"),
     property: require("../../assets/property.png"),
     mobile: require("../../assets/phone.png"),
-    console: require("../../assets/consoles.png"),
+    console: require("../../assets/gaming.png"),
     bike: require("../../assets/bike.png"),
     appliance: require("../../assets/appliances.png"),
     furniture: require("../../assets/sofa.png"),
@@ -53,7 +56,7 @@ export default function HomeScreen() {
           paddingBottom: 20,
         }}
         columnWrapperStyle={{
-          gap: 14,
+          gap: 7,
         }}
         ListHeaderComponent={
           <View className="flex flex-col gap-4 mt-4">
@@ -70,16 +73,17 @@ export default function HomeScreen() {
                   // style={{ width: width * 0.5, height: width * 0.12 }}
                   className="flex flex-row gap-3 justify-between items-center bg-smallBut rounded-full px-4 py-3 "
                 >
-                  <Text className="text-white text-md">
+                  <AppText className="text-white text-md mt-1">
                     Dilshad Garden, Delhi
-                  </Text>
-                  <ChevronRight size={20} color="white" strokeWidth={2} />
+                  </AppText>
+                  <ChevronRight size={22} color="white" strokeWidth={2} />
                 </View>
               </TouchableOpacity>
               <View className="flex flex-row gap-2">
                 <TouchableHighlight
-                  onPress={() => {
+                  onPress={async () => {
                     console.log("Notifications Pressed");
+                    await logout();
                   }}
                   className="rounded-full"
                 >
@@ -97,7 +101,7 @@ export default function HomeScreen() {
                   className="rounded-full"
                 >
                   <View
-                    style={{ width: width * 0.12, height: width * 0.12 }}
+                    // style={{ width: width * 0.12, height: width * 0.12 }}
                     className="flex flex-row gap-2 justify-center items-center bg-smallBut rounded-full p-3 "
                   >
                     <MessageCircle size={22} color="white" strokeWidth={2} />
@@ -106,13 +110,13 @@ export default function HomeScreen() {
               </View>
             </View>
             <View
-              style={{ height: width * 0.12 }}
+              style={{ height: width * 0.14 }}
               className="flex flex-row items-center gap-3 bg-smallBut rounded-full px-4"
             >
               <Feather name="search" size={22} color="white" />
-              <Text className="text-location text-lg">
+              <AppText className="text-location text-lg">
                 Search "Playstation"
-              </Text>
+              </AppText>
             </View>
             <FlatList
               showsVerticalScrollIndicator={false}
@@ -131,9 +135,9 @@ export default function HomeScreen() {
                 gap: 14,
               }}
             />
-            <Text className="text-white text-lg font-semibold mt-0">
+            <AppText className="text-white text-lg font-semibold mt-0">
               Recommendations
-            </Text>
+            </AppText>
           </View>
         }
       />
