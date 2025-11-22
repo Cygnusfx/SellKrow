@@ -25,25 +25,25 @@ export const AuthProvider = ({ children }) => {
           };
 
           // 🔥 fetch backend user
-            const response = await fetch(
-              `${API_URL_DEVICE}/api/users/getUser`,
-              {
-                method: "POST",
-                headers: {
-                  "Content-Type": "application/json",
-                  authorization: `Bearer ${session.access_token}`,
-                },
-                body: JSON.stringify({
-                  email: session.user.email,
-                }),
-              }
-            );
+          const response = await fetch(`${API_URL_DEVICE}/api/users/getUser`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              authorization: `Bearer ${session.access_token}`,
+            },
+            body: JSON.stringify({
+              email: session.user.email,
+            }),
+          });
 
-            const backend_json = await response.json();
+          const backend_json = await response.json();
 
           const mergedUser = {
             ...backend_json.user,
-            token: { access_token: safeUser.session.access_token },
+            userData: {
+              id: safeUser.id,
+              access_token: safeUser.session.access_token,
+            },
           };
 
           setUser(mergedUser);
@@ -87,7 +87,10 @@ export const AuthProvider = ({ children }) => {
 
           const mergedUser = {
             ...backend_json.user,
-            token: { access_token: safeUser.session.access_token },
+            userData: {
+              id: safeUser.id,
+              access_token: safeUser.session.access_token,
+            },
           };
 
           setUser(mergedUser);
@@ -103,7 +106,7 @@ export const AuthProvider = ({ children }) => {
   }, []);
 
   const refreshUser = async (sessionParam) => {
-    console.log("refreshUser called", sessionParam);
+    // console.log("refreshUser called", sessionParam);
     try {
       let session = sessionParam;
       if (!session) {
@@ -112,7 +115,7 @@ export const AuthProvider = ({ children }) => {
       }
       if (!session?.user) return;
 
-      console.log("Refreshing user data...", session);
+      // console.log("Refreshing user data...", session);
 
       const safeUser = {
         id: session.user.id,
@@ -133,7 +136,10 @@ export const AuthProvider = ({ children }) => {
 
       const mergedUser = {
         ...backend_json.user,
-        token: { access_token: session.access_token },
+        userData: {
+          id: safeUser.id,
+          access_token: session.access_token,
+        },
       };
 
       setUser(mergedUser);
@@ -174,7 +180,10 @@ export const AuthProvider = ({ children }) => {
 
       const user = {
         ...backend_json.user,
-        token: { access_token: safeUser.session.access_token },
+        userData: {
+          id: safeUser.id,
+          access_token: safeUser.session.access_token,
+        },
       };
 
       setUser(user);

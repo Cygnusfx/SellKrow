@@ -7,6 +7,8 @@ import ImageSelectionScreen from "../screens/ImageSelectionScreen.js";
 import SelectLocationScreen from "../screens/SelectLocationScreen.js";
 import PriceSelectionScreen from "../screens/PriceSelectionScreen.js";
 import UserSelectionScreen from "../screens/UserSelectionScreen.js";
+import ListingDetailScreen from "../screens/ListingDetailScreen.js";
+import ProfileEditScreen from "../screens/ProfileEditScreen.js";
 
 export default function StackNavigator() {
   const Stack = createStackNavigator();
@@ -27,6 +29,8 @@ export default function StackNavigator() {
         />
         <Stack.Screen name="PriceSelectionScreen" component={PriceSelectionScreen} />
         <Stack.Screen name="UserSelectionScreen" component={UserSelectionScreen} />
+        <Stack.Screen name="ListingDetailScreen" component={ListingDetailScreen} />
+        <Stack.Screen name="ProfileEditScreen" component={ProfileEditScreen} />
 
         {/* <Stack.Screen name="Listings" component={ListingScreen} /> */}
       </Stack.Navigator>

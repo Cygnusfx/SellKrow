@@ -5,6 +5,8 @@ import {
   TouchableHighlight,
   TextInput,
   Dimensions,
+  ToastAndroid,
+  Image,
 } from "react-native";
 import React from "react";
 import AppText from "../components/AppText";
@@ -14,6 +16,58 @@ import { useNavigation } from "@react-navigation/native";
 import { API_URL_DEVICE } from "@env";
 import { useAuth } from "../context/AuthContext";
 import { supabase } from "../context/Supabase";
+import * as FileSystem from "expo-file-system/legacy";
+
+const uploadImage = async (user, images, setUploadedUrls) => {
+  try {
+    const uploadedUrls = [];
+    const userId = user.userData?.id;
+
+    for (let i = 0; i < images.length; i++) {
+      const image = images[i];
+
+      const fileExt = image.mimeType?.split("/").pop() || "jpg";
+      const filePath = `${userId}/posts/${Date.now()}_${i}.${fileExt}`;
+
+      console.log("Uploading:", filePath);
+
+      const base64 = await FileSystem.readAsStringAsync(image.uri, {
+        encoding: FileSystem.EncodingType.Base64,
+      });
+
+      // ✅ Convert base64 to Uint8Array (Supabase compatible)
+      const byteArray = Uint8Array.from(atob(base64), (char) =>
+        char.charCodeAt(0)
+      );
+
+      const { error } = await supabase.storage
+        .from("posts")
+        .upload(filePath, byteArray, {
+          contentType: image.mimeType,
+          upsert: true,
+        });
+
+      if (error) {
+        console.error("Upload error:", error);
+        throw error;
+      }
+
+      const { data } = supabase.storage.from("posts").getPublicUrl(filePath);
+
+      uploadedUrls.push(data.publicUrl);
+      setUploadedUrls((prev) => [...prev, data.publicUrl]);
+    }
+
+    return uploadedUrls;
+  } catch (err) {
+    console.error("Error uploading image:", err);
+    ToastAndroid.show(
+      `Image upload failed: ${err.message}`,
+      ToastAndroid.SHORT
+    );
+    return null;
+  }
+};
 
 export default function UserSelectionScreen({ route }) {
   const { itemData } = route.params;
@@ -22,6 +76,7 @@ export default function UserSelectionScreen({ route }) {
   const { width, height } = Dimensions.get("window");
   const { user, refreshUser } = useAuth();
   const [isValid, setIsValid] = React.useState(true); // Assume validation is done elsewhere
+  const [uploadedUrls, setUploadedUrls] = React.useState([]);
   const adData = {};
   console.log("User in UserSelectionScreen:", user);
   const currentDate = new Date().toISOString();
@@ -30,11 +85,20 @@ export default function UserSelectionScreen({ route }) {
     new Date().getMonth() + 1
   );
   const nextMonthDateISO = new Date(nextMonthDateFromNow).toISOString();
+  console.log("uploadedUrls will be handled in handleSubmit", uploadedUrls);
+  const address = `${itemData?.address?.name ? itemData?.address?.name + ", " : ""}${itemData?.address?.district ? itemData?.address?.district + ", " : ""}${itemData?.address?.street ? itemData?.address?.street + ", " : ""}${itemData?.address?.city ? itemData?.address?.city + ", " : ""}${itemData?.address?.region ? itemData?.address?.region + ", " : ""}${itemData?.address?.postalCode ? itemData?.address?.postalCode + ", " : ""}${itemData?.address?.country ? itemData?.address?.country : ""}`;
 
-  const address = `${itemData.address.name ? itemData.address.name + ", " : ""}${itemData.address.district ? itemData.address.district + ", " : ""}${itemData.address.street ? itemData.address.street + ", " : ""}${itemData.address.city ? itemData.address.city + ", " : ""}${itemData.address.region ? itemData.address.region + ", " : ""}${itemData.address.postalCode ? itemData.address.postalCode + ", " : ""}${itemData.address.country ? itemData.address.country : ""}`;
+  console.log("Proceeding to submit with Data:", itemData);
   const handleSubmit = async () => {
-    console.log("Proceeding to submit with Data:", itemData);
     try {
+      const mediaUrls = await uploadImage(
+        user,
+        itemData.images,
+        setUploadedUrls
+      );
+      if (!mediaUrls) {
+        throw new Error("Image upload failed");
+      }
       const response = await fetch(`${API_URL_DEVICE}/api/post/create`, {
         method: "POST",
         headers: {
@@ -44,12 +108,12 @@ export default function UserSelectionScreen({ route }) {
         body: JSON.stringify({
           title: itemData.adData.adTitle,
           description: itemData.adData.description,
-          mediaUrls: null,
+          mediaUrls: mediaUrls,
           adData: itemData.adData,
           price: parseInt(itemData.price),
-          latitude: `${itemData.location.latitude}`,
-          longitude: `${itemData.location.longitude}`,
-          address: address,
+          latitude: parseFloat(itemData.location?.latitude ?? user?.latitude),
+          longitude: parseFloat(itemData.location?.longitude ?? user?.longitude),
+          address: { short: address || user?.location || "Not Provided" },
           startingDate: currentDate,
           endingDate: nextMonthDateISO,
           userId: user.id,
@@ -105,8 +169,18 @@ export default function UserSelectionScreen({ route }) {
         >
           <View
             style={{ width: width * 0.25, height: width * 0.25 }}
-            className="bg-smallBut rounded-full "
-          ></View>
+            className="rounded-full "
+          >
+            <Image
+              source={{ uri: user?.avatarUrl }}
+              style={{
+                resizeMode: "cover",
+                height: width * 0.25,
+                width: width * 0.25,
+              }}
+              className="rounded-full "
+            />
+          </View>
           <View style={{ width: width * 0.6 }} className="flex flex-col gap-1">
             <View className="flex flex-row justify-between items-center">
               <AppText
@@ -123,7 +197,7 @@ export default function UserSelectionScreen({ route }) {
               style={{ width: width * 0.5, fontFamily: "PoppinsMedium" }}
               className="text-location text-lg leading-5"
             >
-              Describe what you are selling...
+              {user?.description || "No description provided."}
             </AppText>
           </View>
         </View>
@@ -135,7 +209,12 @@ export default function UserSelectionScreen({ route }) {
           }}
           className={`rounded-full p-4 ${isValid ? "bg-listBut" : "bg-gray-500"} items-center justify-center absolute bottom-4 left-6 right-6`}
         >
-          <Text style={{ fontFamily: "PoppinsMedium" }} className="text-white text-lg">Post It!</Text>
+          <Text
+            style={{ fontFamily: "PoppinsMedium" }}
+            className="text-white text-lg"
+          >
+            Post It!
+          </Text>
         </TouchableHighlight>
       </View>
     </SafeAreaView>

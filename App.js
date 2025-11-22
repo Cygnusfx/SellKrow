@@ -8,6 +8,7 @@ import StackNavigator from "./src/layouts/StackNavigator";
 import AuthStack from "./src/layouts/AuthStack";
 import { Provider as PaperProvider, MD3DarkTheme } from "react-native-paper";
 import { AuthProvider, useAuth } from "./src/context/AuthContext";
+import { GestureHandlerRootView } from "react-native-gesture-handler";
 
 function RootNavigator() {
   const { user } = useAuth();
@@ -36,7 +37,9 @@ function RootNavigator() {
 export default function App() {
   return (
     <AuthProvider>
-      <RootNavigator />
+      <GestureHandlerRootView style={{ flex: 1 }}>
+        <RootNavigator />
+      </GestureHandlerRootView>
     </AuthProvider>
   );
 }

@@ -7,7 +7,7 @@ import {
   TouchableHighlight,
   TouchableOpacity,
 } from "react-native";
-import React from "react";
+import React, { use, useEffect, useState } from "react";
 import AppText from "../components/AppText";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Feather } from "@expo/vector-icons";
@@ -16,11 +16,13 @@ import ItemCards from "../components/ItemCards.js";
 import { Bell, ChevronRight, MessageCircle } from "lucide-react-native";
 import { useNavigation } from "@react-navigation/native";
 import { useAuth } from "../context/AuthContext.js";
+import { API_URL_DEVICE } from "@env";
 
 export default function HomeScreen() {
   const { width, height } = Dimensions.get("window");
   const navigation = useNavigation();
-  const { logout } = useAuth();
+  const { user, logout } = useAuth();
+  const [listings, setListings] = useState([]);
   const tabData = [
     { id: 0, title: "Cars", icon: "car" },
     { id: 1, title: "Properties", icon: "property" },
@@ -41,14 +43,35 @@ export default function HomeScreen() {
     furniture: require("../../assets/sofa.png"),
     more: require("../../assets/tv.png"),
   };
-
+  useEffect(() => {
+    const fetchListings = async () => {
+      try {
+        const response = await fetch(
+          `${API_URL_DEVICE}/api/post/home_posts?longitude=${user?.longitude}&latitude=${user?.latitude}`,
+          {
+            method: "GET",
+            headers: {
+              "Content-Type": "application/json",
+            },
+          }
+        );
+        const data = await response.json();
+        setListings(data.listings);
+        console.log(data);
+      } catch (error) {
+        console.error("Error fetching listings:", error);
+      }
+    };
+    fetchListings();
+  }, [user?.longitude, user?.latitude]);
+  console.log("Listings on Home Screen:", listings);
   return (
     <SafeAreaView edges={["top"]} className="flex-1 bg-background">
       <FlatList
         showsVerticalScrollIndicator={false}
         numColumns={2}
-        data={tabData} // array of items
-        renderItem={({ item }) => <ItemCards title={item.title} />} // how each item should look
+        data={listings} // array of items
+        renderItem={({ item }) => <ItemCards item={item} />} // how each item should look
         keyExtractor={(item) => item.id} // unique key for each item
         contentContainerStyle={{
           gap: 14,

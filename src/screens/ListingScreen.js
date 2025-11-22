@@ -14,7 +14,9 @@ export default function ListingScreen() {
     <SafeAreaView edges={["top"]} className="flex-1 bg-background">
       <View className="flex flex-col px-4 py-4 gap-4">
         <View className="flex flex-row items-center py-2 gap-3">
-          <AppText className="text-white text-4xl font-regular pb-2">My Listings</AppText>
+          <AppText className="text-white text-4xl font-regular pb-2">
+            My Listings
+          </AppText>
         </View>
         {user?.listings?.length === 0 && (
           <View
@@ -22,7 +24,9 @@ export default function ListingScreen() {
             className="flex items-center justify-center rounded-xl gap-2 bg-card"
           >
             <Brackets size={40} color="white" strokeWidth={2} />
-            <AppText className="text-white text-lg">No listings available.</AppText>
+            <AppText className="text-white text-lg">
+              No listings available.
+            </AppText>
             <AppText className="text-location text-lg">
               Post a listing to get started.
             </AppText>
@@ -32,9 +36,11 @@ export default function ListingScreen() {
           showsVerticalScrollIndicator={false}
           numColumns={1}
           data={user?.listings} // array of items
-          renderItem={({ item }) => <ListingCards item={item} />} // how each item should look
+          renderItem={({ item }) => (
+            <ListingCards item={item} context="listing" />
+          )} // how each item should look
           keyExtractor={(item) => item.id} // unique key for each item
-          contentContainerStyle={{ gap: 14, paddingBottom: 60 }}
+          contentContainerStyle={{ gap: 14, paddingBottom: 80 }}
         />
       </View>
     </SafeAreaView>

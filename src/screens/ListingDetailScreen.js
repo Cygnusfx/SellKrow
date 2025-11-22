@@ -1,0 +1,477 @@
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  Dimensions,
+  Image,
+  StyleSheet,
+  Modal,
+  Touchable,
+  Animated,
+  PanResponder,
+  FlatList,
+  Linking,
+  Platform,
+  ToastAndroid,
+  ActivityIndicator,
+  RefreshControl,
+} from "react-native";
+import React, { use, useEffect, useRef, useState } from "react";
+import {
+  ArrowDownLeft,
+  ChevronRight,
+  Heart,
+  MapPin,
+  MoveLeft,
+  Trash2,
+} from "lucide-react-native";
+import AppText from "../components/AppText";
+import { useNavigation } from "@react-navigation/native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { LinearGradient } from "expo-linear-gradient";
+import DraggableBottomSheet from "../components/DraggableBottomSheet";
+import MapView, {
+  UrlTile,
+  Marker,
+  Polygon,
+  Circle,
+  Callout,
+} from "react-native-maps";
+import { API_URL_DEVICE } from "@env";
+import { useAuth } from "../context/AuthContext";
+import { supabase } from "../context/Supabase";
+
+export default function ListingDetailScreen({ route }) {
+  const { item } = route.params;
+  const { user, refreshUser } = useAuth();
+  const [fetchedItem, setFetchedItem] = useState(null);
+  // console.log("Fetched Item Details:", fetchedItem?.likes);
+  // console.log("Listing Detail Item:", item);
+  const navigation = useNavigation();
+  const { width, height } = Dimensions.get("window");
+  const [isLiked, setIsLiked] = React.useState(false);
+  const [initialLiked, setInitialLiked] = React.useState(false);
+  const [loading, setLoading] = React.useState(false);
+  const [isRefreshing, setIsRefreshing] = useState(false);
+  const styles = StyleSheet.create({
+    container: {
+      flex: 1,
+      alignItems: "center",
+      justifyContent: "center",
+      backgroundColor: "orange",
+    },
+    background: {
+      position: "absolute",
+      left: 0,
+      right: 0,
+      top: 0,
+      height: height * 0.4,
+      zIndex: 0,
+    },
+    button: {
+      padding: 15,
+      alignItems: "center",
+      borderRadius: 5,
+    },
+    text: {
+      backgroundColor: "transparent",
+      fontSize: 15,
+      color: "#fff",
+    },
+    container: { flex: 1 },
+    map: { width: "100%", height: "100%" },
+  });
+
+  const description = `
+Model: 2001
+KM Driven: [Enter KM]
+Fuel: Petrol
+Transmission: 6-Speed Manual
+Engine: 4.0L V8 (493 HP)
+Color: [Enter Color]
+Ownership: [Enter Owner]
+
+Features:
+• Widebody kit
+• Racing seats
+• M-Sport suspension
+• 19” alloys
+• Performance exhaust
+
+Condition:
+Engine & body in excellent condition, tyres good, service history available.
+
+Price: ₹ [Enter Price] (Negotiable)
+`;
+  const newWidth = width * 0.93;
+  const newHeight = (newWidth * 3) / 4;
+
+  const openInMaps = (lat, lng) => {
+    const url = Platform.select({
+      ios: `http://maps.apple.com/?ll=${item?.latitude},${item?.longitude}`,
+      android: `https://www.google.com/maps?q=${item?.latitude},${item?.longitude}`,
+    });
+
+    Linking.openURL(url);
+  };
+
+  const handleLikeItem = async (postId, userId) => {
+    try {
+      setLoading(true);
+      const response = await fetch(`${API_URL_DEVICE}/api/like/like_post`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ postId, userId }),
+      });
+      const data = await response.json(); // ✅ THIS IS IMPORTANT
+      setIsLiked(data.liked); // ✅ Only source of truth
+      setLoading(false);
+    } catch (error) {
+      console.error("Error liking item:", error);
+      ToastAndroid.show("Error liking item", ToastAndroid.SHORT);
+    } finally {
+      const {
+        data: { session },
+      } = await supabase.auth.getSession();
+      if (session) await refreshUser(session);
+    }
+  };
+
+  useEffect(() => {
+    fetchItemDetails();
+    if (user && item && initialLiked === false) {
+      const userHadLiked = user?.likes?.some((like) => like?.listing?.likes.some((like) => like.listingId === item.id));
+      // console.log("User had liked:", userHadLiked);
+      // const liked = item?.likes.some((like) => like.userId === user.id);
+      setIsLiked(userHadLiked);
+      setInitialLiked(true);
+    }
+  }, [item, user]);
+
+  const fetchItemDetails = async () => {
+    try {
+      const response = await fetch(
+        `${API_URL_DEVICE}/api/post/get_post_id?postId=${item.id}`,
+        {
+          method: "GET",
+          headers: {
+            "Content-Type": "application/json",
+          },
+        }
+      );
+      const data = await response.json();
+      setFetchedItem(data.listing);
+      return data.listing;
+    } catch (error) {
+      console.error("Error fetching item details:", error);
+    }
+  };
+
+  const handleRefresh = async () => {
+    setIsRefreshing(true); // Show the loading indicator
+    try {
+      const {
+        data: { session },
+      } = await supabase.auth.getSession();
+      if (session) await refreshUser(session);
+    } catch (error) {
+      console.log("Error refreshing user data:", error);
+    } finally {
+      setIsRefreshing(false); // Hide the loading indicator
+    }
+  };
+
+  if (!fetchedItem) {
+    return (
+      <View className="flex-1 justify-center items-center bg-card2">
+        <ActivityIndicator size="large" color="#007AFF" />
+      </View>
+    );
+  }
+
+  return (
+    <SafeAreaView edges={["top"]} className="flex-1 bg-background">
+      <View
+        style={{ width: width, height: height * 0.4 }}
+        className="relative flex-1 flex-col py-0 mt-1"
+      >
+        <View
+          style={{ zIndex: 30 }}
+          className="flex flex-row items-center px-4 py-2 gap-3 mb-3"
+        >
+          <TouchableOpacity
+            onPress={() => {
+              navigation.goBack();
+            }}
+            className="overflow-hidden rounded-lg"
+          >
+            <MoveLeft size={40} color="white" strokeWidth={1.5} />
+          </TouchableOpacity>
+          <AppText
+            style={{ fontFamily: "PoppinsMedium" }}
+            className="text-white text-2xl "
+          >
+            Details
+          </AppText>
+        </View>
+        {/* <LinearGradient
+          // Background Linear Gradient
+          colors={[
+            "rgba(18,18,18,1)",
+            "rgba(0,0,0,0.4)",
+            "rgba(0,0,0,0.1)",
+            "transparent",
+            "transparent",
+          ]}
+          style={styles.background}
+        /> */}
+        <View
+          style={{ height: newHeight, width: width, zIndex: 0 }}
+          className=" w-full overflow-hidden rounded-lg"
+        >
+          <FlatList
+            refreshing={isRefreshing}
+            onRefresh={handleRefresh}
+            refreshControl={
+              <RefreshControl
+                refreshing={isRefreshing}
+                onRefresh={handleRefresh}
+              />
+            }
+            showsVerticalScrollIndicator={false}
+            showsHorizontalScrollIndicator={false}
+            horizontal={true}
+            pagingEnabled
+            data={fetchedItem?.mediaUrls} // array of items
+            renderItem={({ item, index }) => (
+              <View className="flex items-center justify-center ">
+                <Image
+                  source={{ uri: item.url }}
+                  style={{
+                    resizeMode: "cover",
+                    height: newHeight,
+                    width: width,
+                  }}
+                  // className="  z-10"
+                />
+              </View>
+            )} // how each item should look
+            keyExtractor={(item) => item.id} // unique key for each item
+            // contentContainerStyle={{ gap: 14 }}
+            // columnWrapperStyle={{
+            //   gap: 14,
+            // }}
+          />
+        </View>
+
+        <DraggableBottomSheet>
+          <View
+            style={{
+              // height: height,
+              width: width,
+              // borderLeftColor: "#969696",
+              // borderRightColor: "#969696",
+              // borderTopColor: "#969696",
+              // borderLeftWidth: 1,
+              // borderRightWidth: 1,
+              // borderTopWidth: 1,
+              borderTopEndRadius: 30,
+              borderTopStartRadius: 30,
+              zIndex: 40,
+              paddingBottom: 100,
+            }}
+            className="flex flex-col gap-0 bg-black rounded-xl px-6 py-4"
+          >
+            <View
+              style={{ width: 40, height: 2, backgroundColor: "white" }}
+              className="self-center rounded-full mb-4"
+            ></View>
+            <View className="flex flex-col justify-between gap-2 py-4">
+              <View className="flex flex-row justify-between items-center">
+                <AppText
+                  style={{ fontFamily: "PoppinsSemiBold" }}
+                  className="text-money text-5xl "
+                >
+                  ${fetchedItem?.price}
+                </AppText>
+                <TouchableOpacity
+                  onPress={() => {
+                    handleLikeItem(fetchedItem.id, user?.id);
+                  }}
+                  className="overflow-hidden rounded-lg flex items-center justify-center"
+                >
+                  {loading ? (
+                    <ActivityIndicator size="small" color="#969696" />
+                  ) : isLiked ? (
+                    <Heart size={30} color="red" strokeWidth={2} fill="red" />
+                  ) : (
+                    <Heart size={30} color="#969696" strokeWidth={2} />
+                  )}
+                </TouchableOpacity>
+              </View>
+              <View className="flex flex-col gap-1">
+                <AppText className="text-white text-2xl leading-5">
+                  {fetchedItem?.title}
+                </AppText>
+                <View className="flex flex-row items-center gap-1">
+                  <MapPin size={18} color="#969696" strokeWidth={2} />
+                  <AppText
+                    style={{ fontFamily: "PoppinsMedium" }}
+                    className="text-location text-lg"
+                  >
+                    {fetchedItem?.address?.short}
+                  </AppText>
+                </View>
+              </View>
+            </View>
+            <View
+              style={{ width: "100%", height: 1, backgroundColor: "#969696" }}
+              className="self-center rounded-full"
+            ></View>
+            <View className="flex flex-col gap-4 py-4">
+              <View className="flex flex-row items-center justify-between gap-1">
+                <AppText
+                  style={{ fontFamily: "PoppinsSemiBold" }}
+                  className="text-location text-lg"
+                >
+                  Description
+                </AppText>
+                <ArrowDownLeft size={22} color="#969696" strokeWidth={2.5} />
+              </View>
+
+              <AppText
+                style={{ fontFamily: "PoppinsRegular" }}
+                className="text-white text-md leading-4"
+              >
+                {fetchedItem?.description}
+              </AppText>
+
+              {/* <AppText
+                style={{ fontFamily: "PoppinsSemiBold" }}
+                className="text-white text-xl mt-4"
+              >
+                Posted by
+              </AppText> */}
+              <TouchableOpacity>
+                <View
+                  style={{
+                    paddingLeft: 12,
+                    paddingRight: 16,
+                    paddingVertical: 8,
+                  }}
+                  className="bg-card2 rounded-full flex flex-row items-center mt-4 justify-between "
+                >
+                  <View className="flex flex-row items-center gap-4">
+                    <Image
+                      source={{
+                        uri:
+                          fetchedItem?.user?.avatarUrl ||
+                          "https://www.gravatar.com/avatar/00000000000000000000000000000000?d=mp&f=y",
+                      }}
+                      style={{
+                        resizeMode: "cover",
+                        height: 60,
+                        width: 60,
+                      }}
+                      className="rounded-full"
+                    />
+                    <AppText
+                      style={{ fontFamily: "PoppinsSemiBold" }}
+                      className="text-white text-xl"
+                    >
+                      {fetchedItem?.user?.authorName}
+                    </AppText>
+                  </View>
+                  <ChevronRight size={24} color="white" strokeWidth={2} />
+                </View>
+              </TouchableOpacity>
+              <AppText
+                style={{ fontFamily: "PoppinsSemiBold" }}
+                className="text-white text-xl"
+              >
+                Posted at
+              </AppText>
+              <View
+                style={{ width: "100%", height: 200 }}
+                className="rounded-lg relative"
+              >
+                {/* <MapView
+                  style={styles.map}
+                  region={{
+                    latitude: Number(fetchedItem?.latitude),
+                    longitude: Number(fetchedItem?.longitude),
+                    latitudeDelta: 0.04,
+                    longitudeDelta: 0.04,
+                  }}
+                  showsUserLocation={false}
+                  scrollEnabled={false} // ✅ prevents dragging
+                  zoomEnabled={false} // ✅ prevents zoom
+                  rotateEnabled={false} // ✅ prevents rotation
+                  pitchEnabled={false}
+                >
+                  <UrlTile
+                    urlTemplate="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
+                    maximumZ={10}
+                    tileSize={256}
+                  />
+
+                  <Circle
+                    center={{
+                      latitude: Number(fetchedItem?.latitude),
+                      longitude: Number(fetchedItem?.longitude),
+                    }}
+                    radius={500} // meters
+                    strokeWidth={2}
+                    strokeColor="rgba(0, 150, 255, 0.8)"
+                    fillColor="rgba(0, 150, 255, 0.3)"
+                  />
+                </MapView> */}
+                <TouchableOpacity
+                  style={{ position: "absolute", bottom: 10, right: 10 }}
+                  onPress={() =>
+                    openInMaps(
+                      Number(fetchedItem?.latitude),
+                      Number(fetchedItem?.longitude)
+                    )
+                  }
+                  className="bg-blue-500 px-4 py-2 rounded-full"
+                >
+                  <Text className="text-white">Open in Maps</Text>
+                </TouchableOpacity>
+              </View>
+            </View>
+          </View>
+        </DraggableBottomSheet>
+
+        <View
+          style={{
+            paddingBottom: 40,
+            paddingTop: 10,
+            borderTopWidth: 1,
+            borderTopColor: "#303030",
+          }}
+          className="absolute -bottom-1 w-full bg-background px-6 flex flex-row justify-between items-center z-50"
+        >
+          <TouchableOpacity
+            style={{ width: (width - 48) / 2 - 4 }}
+            onPress={() => handleLogin()}
+            className="bg-listBut py-4 rounded-full items-center justify-center mb-3"
+          >
+            <AppText className="text-white text-lg font-medium">Chat</AppText>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={{ width: (width - 48) / 2 - 4 }}
+            onPress={() => handleLogin()}
+            className="bg-listBut  py-4 rounded-full items-center justify-center mb-3"
+          >
+            <AppText className="text-white text-lg font-medium">
+              Make Offer
+            </AppText>
+          </TouchableOpacity>
+        </View>
+      </View>
+    </SafeAreaView>
+  );
+}
