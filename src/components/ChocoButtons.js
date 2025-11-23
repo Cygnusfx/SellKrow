@@ -4,7 +4,7 @@ import {
   Dimensions,
   Image,
   Touchable,
-  TouchableOpacity,
+  TouchableHighlight,
 } from "react-native";
 import AppText from "../components/AppText";
 import React, { useState } from "react";
@@ -27,7 +27,7 @@ export default function ChocoButtons({ title, icon, index }) {
 
   return (
     <View className="flex justify-center items-center gap-2 mb-4">
-      <TouchableOpacity
+      <TouchableHighlight
         onPress={() => {
           handleClick();
         }}
@@ -42,7 +42,7 @@ export default function ChocoButtons({ title, icon, index }) {
             <Image source={icon} className="w-12 h-12" />
           )}
         </View>
-      </TouchableOpacity>
+      </TouchableHighlight>
       <AppText className="text-white text-sm">{title}</AppText>
     </View>
   );

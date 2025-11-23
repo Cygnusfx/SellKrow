@@ -7,7 +7,7 @@ import { useNavigation } from "@react-navigation/native";
 export default function ItemCards({ item }) {
   const navigation = useNavigation();
   const { height, width } = Dimensions.get("window");
-  console.log('Item:', item);
+  // console.log('Item:', item);
   const cardWidth = width * 0.45;
   const newHeight = (cardWidth / 4) * 6;
   return (
@@ -50,7 +50,7 @@ export default function ItemCards({ item }) {
             <View>
               <AppText
                 style={{ fontFamily: "PoppinsMedium" }}
-                className="text-white text-md leading-5"
+                className="text-white text-sm leading-5"
               >
                 {item?.title}
               </AppText>

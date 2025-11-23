@@ -4,6 +4,7 @@ import {
   Dimensions,
   TouchableHighlight,
   Image,
+  TouchableOpacity,
 } from "react-native";
 import AppText from "../components/AppText";
 import React from "react";
@@ -91,7 +92,7 @@ export default function ProfileScreen() {
           </View>
         </View>
         <View className="flex flex-col gap-1 mt-6">
-          <TouchableHighlight
+          <TouchableOpacity
             onPress={() => {
               navigation.navigate("MyOrders");
             }}
@@ -106,9 +107,9 @@ export default function ProfileScreen() {
               </View>
               <ChevronRight size={24} color="white" strokeWidth={1.5} />
             </View>
-          </TouchableHighlight>
+          </TouchableOpacity>
           <View style={{ height: 1, backgroundColor: "#808080" }}></View>
-          <TouchableHighlight
+          <TouchableOpacity
             onPress={() => {
               navigation.navigate("Whishlist");
             }}
@@ -123,9 +124,9 @@ export default function ProfileScreen() {
               </View>
               <ChevronRight size={24} color="white" strokeWidth={1.5} />
             </View>
-          </TouchableHighlight>
+          </TouchableOpacity>
           <View style={{ height: 1, backgroundColor: "#808080" }}></View>
-          <TouchableHighlight
+          <TouchableOpacity
             onPress={() => {
               navigation.navigate("Settings");
             }}
@@ -140,9 +141,9 @@ export default function ProfileScreen() {
               </View>
               <ChevronRight size={24} color="white" strokeWidth={1.5} />
             </View>
-          </TouchableHighlight>
+          </TouchableOpacity>
           <View style={{ height: 1, backgroundColor: "#808080" }}></View>
-          <TouchableHighlight
+          <TouchableOpacity
             onPress={() => {
               navigation.navigate("HelpSupport");
             }}
@@ -157,7 +158,7 @@ export default function ProfileScreen() {
               </View>
               <ChevronRight size={24} color="white" strokeWidth={1.5} />
             </View>
-          </TouchableHighlight>
+          </TouchableOpacity>
           <View style={{ height: 1, backgroundColor: "#808080" }}></View>
         </View>
       </View>

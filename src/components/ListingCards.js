@@ -15,6 +15,7 @@ import {
   Heart,
   MapPin,
   Pen,
+  Pin,
 } from "lucide-react-native";
 import AppText from "../components/AppText";
 import { useNavigation } from "@react-navigation/native";
@@ -29,12 +30,12 @@ export function formatReadableDate(isoDate) {
   return `${day} ${month} ${year}`;
 }
 
-export default function ListingCards({ item, context }) {
+export default function ListingCards({ item, context, onClose }) {
   const navigation = useNavigation();
   const { width, height } = Dimensions.get("window");
   const newWidth = width * 0.37;
   const newHeight = (newWidth * 4) / 5;
-  console.log("ListingCards Item:", item);
+  // console.log("ListingCards Item:", item);
   return (
     // <TouchableWithoutFeedback
     //   onPress={() => {
@@ -45,6 +46,9 @@ export default function ListingCards({ item, context }) {
       <View className="flex flex-row gap-4 items-center">
         <TouchableWithoutFeedback
           onPress={() => {
+            if (onClose) {
+              onClose();
+            }
             navigation.navigate("ListingDetailScreen", { item: item });
           }}
         >
@@ -75,11 +79,17 @@ export default function ListingCards({ item, context }) {
                 </AppText>
                 {/* <AppText className="text-money text-md font-bold">/day</AppText> */}
               </View>
-              <TouchableOpacity onPress={() => {}}>
-                <View className="flex justify-center items-center p-2 bg-interactButton rounded-xl border border-stroke">
-                  <EllipsisVertical size={14} color="white" strokeWidth={1.5} />
-                </View>
-              </TouchableOpacity>
+              {context === "listing" ? (
+                <TouchableOpacity onPress={() => {}}>
+                  <View className="flex justify-center items-center p-2 bg-interactButton rounded-xl border border-stroke">
+                    <EllipsisVertical
+                      size={14}
+                      color="white"
+                      strokeWidth={1.5}
+                    />
+                  </View>
+                </TouchableOpacity>
+              ) : null}
               {/* <View
                 style={{ width: 100, zIndex: 20 }}
                 className="flex bg-black p-3 absolute -bottom-16 right-1 rounded-lg "
@@ -114,7 +124,16 @@ export default function ListingCards({ item, context }) {
                 </AppText>
               </View>
             </View>
-          ) : null}
+          ) : (
+            <View className="flex flex-row items-center gap-3">
+              <View className="flex flex-row items-center gap-1">
+                <MapPin size={14} color="white" strokeWidth={1.5} />
+                <AppText className="text-white text-xs">
+                  {item?.address?.short}
+                </AppText>
+              </View>
+            </View>
+          )}
         </View>
       </View>
       {context === "listing" ? (

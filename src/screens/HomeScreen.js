@@ -57,14 +57,14 @@ export default function HomeScreen() {
         );
         const data = await response.json();
         setListings(data.listings);
-        console.log(data);
+        // console.log(data);
       } catch (error) {
         console.error("Error fetching listings:", error);
       }
     };
     fetchListings();
   }, [user?.longitude, user?.latitude]);
-  console.log("Listings on Home Screen:", listings);
+  // console.log("Listings on Home Screen:", listings);
   return (
     <SafeAreaView edges={["top"]} className="flex-1 bg-background">
       <FlatList
@@ -84,7 +84,7 @@ export default function HomeScreen() {
         ListHeaderComponent={
           <View className="flex flex-col gap-4 mt-4">
             <View className="flex flex-row justify-between items-center">
-              <TouchableOpacity
+              <TouchableHighlight
                 onPress={() => {
                   navigation.navigate("SelectLocationScreen", {
                     itemData: { context: "home_screen" },
@@ -101,12 +101,11 @@ export default function HomeScreen() {
                   </AppText>
                   <ChevronRight size={22} color="white" strokeWidth={2} />
                 </View>
-              </TouchableOpacity>
+              </TouchableHighlight>
               <View className="flex flex-row gap-2">
                 <TouchableHighlight
                   onPress={async () => {
                     console.log("Notifications Pressed");
-                    await logout();
                   }}
                   className="rounded-full"
                 >
@@ -132,15 +131,23 @@ export default function HomeScreen() {
                 </TouchableHighlight>
               </View>
             </View>
-            <View
-              style={{ height: width * 0.14 }}
-              className="flex flex-row items-center gap-3 bg-smallBut rounded-full px-4"
+            <TouchableHighlight
+              style={{ borderRadius: 50, overflow: "hidden" }}
+              onPress={() => {
+                navigation.navigate("SearchScreen");
+                // handleSubmit();
+              }}
             >
-              <Feather name="search" size={22} color="white" />
-              <AppText className="text-location text-lg">
-                Search "Playstation"
-              </AppText>
-            </View>
+              <View
+                style={{ height: width * 0.14 }}
+                className="flex flex-row items-center gap-3 bg-smallBut rounded-full px-4"
+              >
+                <Feather name="search" size={22} color="white" />
+                <AppText className="text-location text-lg">
+                  Search "Playstation"
+                </AppText>
+              </View>
+            </TouchableHighlight>
             <FlatList
               showsVerticalScrollIndicator={false}
               numColumns={4}

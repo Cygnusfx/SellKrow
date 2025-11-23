@@ -312,7 +312,7 @@ Price: ₹ [Enter Price] (Negotiable)
                 </TouchableOpacity>
               </View>
               <View className="flex flex-col gap-1">
-                <AppText className="text-white text-2xl leading-5">
+                <AppText className="text-white text-2xl">
                   {fetchedItem?.title}
                 </AppText>
                 <View className="flex flex-row items-center gap-1">

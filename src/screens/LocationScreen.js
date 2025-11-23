@@ -9,6 +9,8 @@ import {
   Alert,
   Modal,
   ToastAndroid,
+  TouchableOpacity,
+  ScrollView,
 } from "react-native";
 import * as Location from "expo-location";
 import AppText from "../components/AppText";
@@ -31,6 +33,7 @@ import {
   MapPin,
   Search,
 } from "lucide-react-native";
+import ListingCards from "../components/ListingCards";
 import { ActivityIndicator } from "react-native-paper";
 import { useAuth } from "../context/AuthContext";
 import { API_URL_DEVICE } from "@env";
@@ -144,12 +147,84 @@ export const ModalContext = ({
   );
 };
 
+export const ExpandedModalContext = ({
+  isVisibleExpanded,
+  setIsVisibleExpanded,
+  setSelectedCluster,
+  selectedCluster,
+}) => {
+  const { width, height } = Dimensions.get("window");
+  const newWidth = width * 0.4;
+  const newHeight = (newWidth * 4) / 5;
+  const navigation = useNavigation();
+  const onClose = () => {
+    setIsVisibleExpanded(false);
+    setTimeout(() => {
+      setSelectedCluster(null);
+    }, 200);
+  };
+  return (
+    <Modal
+      animationType="slide"
+      transparent={true}
+      visible={isVisibleExpanded}
+      onRequestClose={() => {
+        setIsVisibleExpanded(false);
+        setTimeout(() => {
+          setSelectedCluster(null);
+        }, 200);
+      }}
+    >
+      <View className="flex-1 justify-center">
+        <View
+          style={{ height: height * 0.9, width: width }}
+          className="absolute bottom-0 flex flex-col gap-4 bg-black rounded-t-3xl px-4 pt-4"
+        >
+          <TouchableOpacity
+            className="self-center px-6 py-2 bg-card rounded-full"
+            onPress={() => {
+              setIsVisibleExpanded(false);
+              setTimeout(() => {
+                setSelectedCluster(null);
+              }, 200);
+            }}
+          >
+            <AppText className="text-white text-lg font-semibold">
+              Close
+            </AppText>
+          </TouchableOpacity>
+          <View className="flex-1 justify-center items-center">
+            <ScrollView
+              style={{ paddingBottom: 100 }}
+              showsVerticalScrollIndicator={false}
+            >
+              <View className="flex flex-col justify-center items-center gap-4 py-4">
+                {selectedCluster?.map((item, index) => {
+                  return (
+                    <ListingCards
+                      key={index}
+                      item={item}
+                      context="expanded"
+                      onClose={onClose}
+                    />
+                  );
+                })}
+              </View>
+            </ScrollView>
+          </View>
+        </View>
+      </View>
+    </Modal>
+  );
+};
+
 export default function LocationScreen() {
   const { user, refreshUser } = useAuth();
   const [text, setText] = useState("");
   const { width, height } = Dimensions.get("window");
   const [location, setLocation] = useState(null);
   const [visible, setVisible] = useState(false);
+  const [isVisibleExpanded, setIsVisibleExpanded] = useState(false);
   const [fetchedItems, setFetchedItems] = useState([]);
   const [clusters, setClusters] = useState([]);
   const [selectedListing, setSelectedListing] = useState(null);
@@ -305,6 +380,15 @@ export default function LocationScreen() {
         />
       )}
 
+      {/* {isVisibleExpanded || selectedListing || ( */}
+      <ExpandedModalContext
+        isVisibleExpanded={isVisibleExpanded}
+        setIsVisibleExpanded={setIsVisibleExpanded}
+        setSelectedCluster={setSelectedCluster}
+        selectedCluster={selectedCluster}
+      />
+      {/* )} */}
+
       <View className="flex flex-row items-center px-4 gap-4 py-2">
         {/* <View className="flex flex-col py-2 gap-3"> */}
         <TextInput
@@ -319,7 +403,8 @@ export default function LocationScreen() {
         <TouchableHighlight
           style={{}}
           onPress={() => {
-            handleSearch();
+            // handleSearch();
+            setIsVisibleExpanded(true);
           }}
           className="rounded-full"
         >
@@ -392,13 +477,13 @@ export default function LocationScreen() {
                   longitude: Number(cluster?.longitude),
                 }}
                 onPress={() => {
-                  // if (visible) return;
+                  if (isVisibleExpanded) return;
 
-                  // requestAnimationFrame(() => {
-                  //   setSelectedCluster(cluster?.listings);
-                  //   setVisible(true);
-                  // });
-                  console.log("Cluster clicked", cluster?.listings);
+                  requestAnimationFrame(() => {
+                    setSelectedCluster(cluster?.listings);
+                    setIsVisibleExpanded(true);
+                  });
+                  // console.log("Cluster clicked", cluster?.listings);
                 }}
               >
                 <View style={styles.cluster}>
