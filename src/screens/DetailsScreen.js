@@ -21,6 +21,12 @@ import Tablets from "../components/Mobiles/Tablets";
 import MotorcyclesInfo from "../components/Bikes/MotorcyclesInfo";
 import BicyclesInfo from "../components/Bikes/BicyclesInfo";
 import GamingInfo from "../components/GamingInfo";
+import HouseSale from "../components/Property/HouseSale.js";
+import HouseRent from "../components/Property/HouseRent.js";
+import LandPlot from "../components/Property/LandPlot.js";
+import ShopRent from "../components/Property/ShopRent.js";
+import Pg from "../components/Property/Pg.js";
+import GuestHouse from "../components/Property/GuestHouse.js";
 
 export default function DetailsScreen({ route }) {
   const { itemData, context } = route.params;
@@ -36,6 +42,7 @@ export default function DetailsScreen({ route }) {
     // subcategory: itemData.title,
     // category: context,
   };
+  console.log("Complete Data:", completeData);
   const isValid = Object.values(completeData).every((value) => value !== "");
   const handleSubmit = () => {
     console.log("Complete Data Submitted:", completeData);
@@ -90,6 +97,32 @@ export default function DetailsScreen({ route }) {
             {/* Gaming */}
             {context === "Gaming" && itemData.title === "Consoles" && (
               <GamingInfo gamingDataInfo={setData} />
+            )}
+            {/* Property */}
+            {context === "Properties" &&
+              itemData.title === "For Sale: House & Apartments" && (
+                <HouseSale houseDataInfo={setData} />
+              )}
+            {context === "Properties" &&
+              itemData.title === "For Rent: House & Apartments" && (
+                <HouseRent houseDataInfo={setData} />
+              )}
+            {context === "Properties" && itemData.title === "Land & Plots" && (
+              <LandPlot landPlotDataInfo={setData} />
+            )}
+            {context === "Properties" &&
+              itemData.title === "For Sale: Shops & Offices" && (
+                <ShopRent shopDataInfo={setData} />
+              )}
+            {context === "Properties" &&
+              itemData.title === "For Rent: Shops & Offices" && (
+                <ShopRent shopDataInfo={setData} />
+              )}
+            {context === "Properties" && itemData.title === "PG & Hostel" && (
+              <Pg pgDataInfo={setData} />
+            )}
+            {context === "Properties" && itemData.title === "Guest Houses" && (
+              <GuestHouse guestHouseDataInfo={setData} />
             )}
             <AdInfo adDataInfo={setAdData} />
           </View>

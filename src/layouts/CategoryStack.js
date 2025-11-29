@@ -9,6 +9,7 @@ import ElectronicsScreen from "../screens/ElectronicsCategoryScreen";
 import FurnitureCategoryScreen from "../screens/FurnitureCategoryScreen";
 import ClothingCategoryScreen from "../screens/ClothingCategoryScreen";
 import GamingCategoryScreen from "../screens/GamingCategoryScreen";
+import PropertyCategoryScreen from "../screens/PropertyCategoryScreen";
 
 export default function CategoryStack() {
   const Stack = createStackNavigator();
@@ -30,6 +31,7 @@ export default function CategoryStack() {
       />
       <Stack.Screen name="ClothingScreen" component={ClothingCategoryScreen} />
       <Stack.Screen name="GamingScreen" component={GamingCategoryScreen} />
+      <Stack.Screen name="PropertyScreen" component={PropertyCategoryScreen} />
     </Stack.Navigator>
   );
 }

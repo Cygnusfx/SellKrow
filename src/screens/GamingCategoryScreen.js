@@ -55,7 +55,7 @@ export default function GamingCategoryScreen() {
               <TouchableOpacity
                 onPress={() => {
                   navigation.navigate("DetailsScreen", {
-                    itemData: { title: category.title },
+                    itemData: { title: category.title === "Accessories" ? "Gaming Accessories" : category.title },
                     context: "Gaming",
                   });
                 }}

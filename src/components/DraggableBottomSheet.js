@@ -4,7 +4,7 @@ import { Animated, PanResponder, Dimensions, View } from "react-native";
 const { height } = Dimensions.get("window");
 
 export default function DraggableBottomSheet({ children }) {
-  const INITIAL = height * 0.45;
+  const INITIAL = 380;
   const TOP = height * 0.1;
   const FULL = 0;
 

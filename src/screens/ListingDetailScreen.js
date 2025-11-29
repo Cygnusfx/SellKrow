@@ -46,7 +46,7 @@ export default function ListingDetailScreen({ route }) {
   const { user, refreshUser } = useAuth();
   const [fetchedItem, setFetchedItem] = useState(null);
   // console.log("Fetched Item Details:", fetchedItem?.likes);
-  // console.log("Listing Detail Item:", item);
+  console.log("Listing Detail Item:", item);
   const navigation = useNavigation();
   const { width, height } = Dimensions.get("window");
   const [isLiked, setIsLiked] = React.useState(false);
@@ -228,8 +228,8 @@ Price: ₹ [Enter Price] (Negotiable)
           style={styles.background}
         /> */}
         <View
-          style={{ height: newHeight, width: width, zIndex: 0 }}
-          className=" w-full overflow-hidden rounded-lg"
+          style={{ height: 300, width: width, zIndex: 0 }}
+          className=" w-full overflow-hidden rounded-lg "
         >
           <FlatList
             refreshing={isRefreshing}
@@ -251,7 +251,7 @@ Price: ₹ [Enter Price] (Negotiable)
                   source={{ uri: item.url }}
                   style={{
                     resizeMode: "cover",
-                    height: newHeight,
+                    height: 300,
                     width: width,
                   }}
                   // className="  z-10"

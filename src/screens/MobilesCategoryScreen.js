@@ -53,7 +53,7 @@ export default function MobilesCategoryScreen() {
               <TouchableOpacity
                 onPress={() => {
                   navigation.navigate("DetailsScreen", {
-                    itemData: { title: category.title },
+                    itemData: { title: category.title === "Accessories" ? "Mobile Accessories" : category.title },
                     context: "Mobiles",
                   });
                 }}

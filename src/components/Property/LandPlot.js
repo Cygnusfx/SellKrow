@@ -1,0 +1,350 @@
+import { View, Text, Dimensions, ScrollView } from "react-native";
+import React, { useEffect, useState } from "react";
+import { Chip, TextInput } from "react-native-paper";
+import ModalInfo from "../ModalInfo";
+import AppText from "../AppText";
+
+export default function LandPlot({ landPlotDataInfo }) {
+  const { height, width } = Dimensions.get("window");
+  const [visible, setVisible] = useState(false);
+  const [selectedField, setSelectedField] = useState(null);
+  const [bachelorsOptions, setBachelorsOptions] = useState(false);
+  const [houseData, setHouseData] = useState({
+    type: "",
+    listedBy: "",
+    plotArea: "",
+    length: "",
+    breadth: "",
+    facing: "",
+    projectName: "",
+  });
+
+  const handleInputChange = (field, value) => {
+    // if (field === "driven") {
+    //   // Limit to 6 characters for KM driven
+    //   if (value.length > 6) return;
+    // }
+    // if (field === "year") {
+    //   // Limit to 4 characters for year
+    //   if (value.length > 4) return;
+    // }
+    setHouseData({ ...houseData, [field]: value });
+  };
+
+  useEffect(() => {
+    landPlotDataInfo(houseData);
+  }, [houseData]);
+  return (
+    <>
+      <ModalInfo
+        options={
+          selectedField === "type"
+            ? [
+                "Flats / Apartment",
+                "Independent / builder Floors",
+                "House & Villa",
+                "Farm House",
+              ]
+            : selectedField === "bhk"
+              ? ["1", "2", "3", "4", "4+"]
+              : selectedField === "bathrooms"
+                ? ["1", "2", "3", "4", "4+"]
+                : selectedField === "furnishing"
+                  ? ["Furnished", "Semi-Furnished", "Unfurnished"]
+                  : selectedField === "projectStatus"
+                    ? ["New Launch", "Ready to Move", "Under Construction"]
+                    : selectedField === "listedBy"
+                      ? ["Owner", "Dealer", "Builder"]
+                      : selectedField === "carParking"
+                        ? ["0", "1", "2", "3", "3+"]
+                        : selectedField === "facing"
+                          ? [
+                              "North",
+                              "South",
+                              "East",
+                              "West",
+                              "North-East",
+                              "North-West",
+                              "South-East",
+                              "South-West",
+                            ]
+                          : null
+        }
+        selectedField={
+          selectedField === "type"
+            ? "Select Type"
+            : selectedField === "bhk"
+              ? "Select BHK"
+              : selectedField === "bathrooms"
+                ? "Select Bathrooms"
+                : selectedField === "furnishing"
+                  ? "Select Furnishing"
+                  : selectedField === "projectStatus"
+                    ? "Select Project Status"
+                    : selectedField === "listedBy"
+                      ? "Select Listed By"
+                      : selectedField === "carParking"
+                        ? "Select Car Parking"
+                        : selectedField === "facing"
+                          ? "Select Facing"
+                          : null
+        }
+        visible={visible}
+        setVisible={setVisible}
+        setModalData={(data) => {
+          if (!data) return; // ⛔ ignore null or empty selection
+          const fieldMap = {
+            type: "type",
+            bhk: "bhk",
+            bathrooms: "bathrooms",
+            furnishing: "furnishing",
+            projectStatus: "projectStatus",
+            listedBy: "listedBy",
+            carParking: "carParking",
+            facing: "facing",
+          };
+
+          const field = fieldMap[selectedField];
+
+          if (field) {
+            handleInputChange(field, data);
+          }
+        }}
+      />
+
+      <View
+        style={{ width: "100%" }}
+        className="flex flex-col justify-center gap-6"
+      >
+        <View className="flex flex-col gap-4">
+          <AppText className="text-white text-lg">Type *</AppText>
+          <View className="flex flex-row gap-4">
+            <Chip
+              onPress={() => {
+                setBachelorsOptions("rent");
+                setHouseData({ ...houseData, type: "For Rent" });
+              }}
+              style={{
+                backgroundColor: "#2f2f2f",
+                padding: 8,
+                width: width * 0.4,
+                borderRadius: 50,
+              }}
+              selected={bachelorsOptions === "rent"}
+              selectedColor="white"
+              textStyle={{ color: "white", fontSize: 16 }}
+            >
+              For Rent
+            </Chip>
+            <Chip
+              onPress={() => {
+                setBachelorsOptions("sale");
+                setHouseData({ ...houseData, type: "For Sale" });
+              }}
+              style={{
+                backgroundColor: "#2f2f2f",
+                padding: 8,
+                width: width * 0.4,
+                borderRadius: 50,
+              }}
+              selected={bachelorsOptions === "sale"}
+              selectedColor="white"
+              textStyle={{ color: "white", fontSize: 16 }}
+            >
+              For Sale
+            </Chip>
+          </View>
+        </View>
+        <TextInput
+          label="Project Name *"
+          mode="flat" // use "outlined" if you prefer a boxed look
+          value={houseData.projectName}
+          onChangeText={(text) => handleInputChange("projectName", text)}
+          numberOfLines={1}
+          textColor="#ffffff"
+          style={{
+            backgroundColor: "transparent", // removes Paper's default background
+            fontSize: 18,
+            color: "#fff",
+            width: "100%",
+          }}
+          theme={{
+            colors: {
+              primary: "#808080", // underline color when focused
+              onSurfaceVariant: "gray", // label/placeholder color
+              surfaceVariant: "#808080",
+            },
+          }}
+          underlineColor="#808080" // underline color when not focused
+          activeUnderlineColor="#808080" // underline color when focused
+        />
+        {/* <TextInput
+          label="Year *"
+          mode="flat" // use "outlined" if you prefer a boxed look
+          value={houseData.year}
+          onChangeText={(text) => handleInputChange("year", text)}
+          keyboardType="numeric"
+          numberOfLines={1}
+          textColor="#ffffff"
+          style={{
+            backgroundColor: "transparent", // removes Paper's default background
+            fontSize: 18,
+            color: "#fff",
+            width: "100%",
+          }}
+          theme={{
+            colors: {
+              primary: "#808080", // underline color when focused
+              onSurfaceVariant: "gray", // label/placeholder color
+              surfaceVariant: "#808080",
+            },
+          }}
+          underlineColor="#808080" // underline color when not focused
+          activeUnderlineColor="#808080" // underline color when focused
+          right={<TextInput.Affix text="/4" />}
+        /> */}
+
+        <TextInput
+          label="Listed By *"
+          mode="flat" // use "outlined" if you prefer a boxed look
+          value={houseData.listedBy}
+          onChangeText={(text) => handleInputChange("listedBy", text)}
+          numberOfLines={1}
+          textColor="#ffffff"
+          style={{
+            backgroundColor: "transparent", // removes Paper's default background
+            fontSize: 18,
+            color: "#fff",
+            width: "100%",
+          }}
+          theme={{
+            colors: {
+              primary: "#808080", // underline color when focused
+              onSurfaceVariant: "gray", // label/placeholder color
+              surfaceVariant: "#808080",
+            },
+          }}
+          underlineColor="#808080" // underline color when not focused
+          activeUnderlineColor="#808080" // underline color when focused
+          right={
+            <TextInput.Icon
+              icon="menu-down"
+              onPress={() => {
+                setVisible(true);
+                setSelectedField("listedBy");
+              }}
+            />
+          }
+        />
+
+        <TextInput
+          label="Plot Area *"
+          mode="flat" // use "outlined" if you prefer a boxed look
+          value={houseData.plotArea}
+          onChangeText={(text) => handleInputChange("plotArea", text)}
+          keyboardType="numeric"
+          numberOfLines={1}
+          textColor="#ffffff"
+          style={{
+            backgroundColor: "transparent", // removes Paper's default background
+            fontSize: 18,
+            color: "#fff",
+            width: "100%",
+          }}
+          theme={{
+            colors: {
+              primary: "#808080", // underline color when focused
+              onSurfaceVariant: "gray", // label/placeholder color
+              surfaceVariant: "#808080",
+            },
+          }}
+          underlineColor="#808080" // underline color when not focused
+          activeUnderlineColor="#808080" // underline color when focused
+          //   right={<TextInput.Affix text="/6" />}
+        />
+        <TextInput
+          label="Length *"
+          mode="flat" // use "outlined" if you prefer a boxed look
+          value={houseData.length}
+          onChangeText={(text) => handleInputChange("length", text)}
+          keyboardType="numeric"
+          numberOfLines={1}
+          textColor="#ffffff"
+          style={{
+            backgroundColor: "transparent", // removes Paper's default background
+            fontSize: 18,
+            color: "#fff",
+            width: "100%",
+          }}
+          theme={{
+            colors: {
+              primary: "#808080", // underline color when focused
+              onSurfaceVariant: "gray", // label/placeholder color
+              surfaceVariant: "#808080",
+            },
+          }}
+          underlineColor="#808080" // underline color when not focused
+          activeUnderlineColor="#808080" // underline color when focused
+          //   right={<TextInput.Affix text="/6" />}
+        />
+        <TextInput
+          label="Breadth *"
+          mode="flat" // use "outlined" if you prefer a boxed look
+          value={houseData.breadth}
+          onChangeText={(text) => handleInputChange("breadth", text)}
+          keyboardType="numeric"
+          numberOfLines={1}
+          textColor="#ffffff"
+          style={{
+            backgroundColor: "transparent", // removes Paper's default background
+            fontSize: 18,
+            color: "#fff",
+            width: "100%",
+          }}
+          theme={{
+            colors: {
+              primary: "#808080", // underline color when focused
+              onSurfaceVariant: "gray", // label/placeholder color
+              surfaceVariant: "#808080",
+            },
+          }}
+          underlineColor="#808080" // underline color when not focused
+          activeUnderlineColor="#808080" // underline color when focused
+          //   right={<TextInput.Affix text="/6" />}
+        />
+        <TextInput
+          label="Facing *"
+          mode="flat" // use "outlined" if you prefer a boxed look
+          value={houseData.facing}
+          onChangeText={(text) => handleInputChange("facing", text)}
+          numberOfLines={1}
+          textColor="#ffffff"
+          style={{
+            backgroundColor: "transparent", // removes Paper's default background
+            fontSize: 18,
+            color: "#fff",
+            width: "100%",
+          }}
+          theme={{
+            colors: {
+              primary: "#808080", // underline color when focused
+              onSurfaceVariant: "gray", // label/placeholder color
+              surfaceVariant: "#808080",
+            },
+          }}
+          underlineColor="#808080" // underline color when not focused
+          activeUnderlineColor="#808080" // underline color when focused
+          right={
+            <TextInput.Icon
+              icon="menu-down"
+              onPress={() => {
+                setVisible(true);
+                setSelectedField("facing");
+              }}
+            />
+          }
+        />
+      </View>
+    </>
+  );
+}

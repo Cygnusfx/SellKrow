@@ -134,7 +134,9 @@ export default function HomeScreen() {
             <TouchableHighlight
               style={{ borderRadius: 50, overflow: "hidden" }}
               onPress={() => {
-                navigation.navigate("SearchScreen");
+                navigation.navigate("SearchScreen", {
+                  itemData: "",
+                });
                 // handleSubmit();
               }}
             >

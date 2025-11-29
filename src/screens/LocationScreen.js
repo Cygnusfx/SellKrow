@@ -65,7 +65,7 @@ export const ModalContext = ({
     >
       <View className="flex-1 justify-center">
         <View
-          style={{ height: 250, width: width }}
+          style={{ height: height * 0.3, width: width }}
           className="absolute bottom-0 flex flex-col gap-4 bg-black rounded-t-3xl px-4 py-6"
         >
           <View className="flex flex-row gap-5">
@@ -403,8 +403,8 @@ export default function LocationScreen() {
         <TouchableHighlight
           style={{}}
           onPress={() => {
-            // handleSearch();
-            setIsVisibleExpanded(true);
+            handleSearch();
+            // setIsVisibleExpanded(true);
           }}
           className="rounded-full"
         >

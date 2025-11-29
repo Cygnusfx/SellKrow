@@ -6,7 +6,7 @@ import {
   TextInput,
   FlatList,
 } from "react-native";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import AppText from "../components/AppText";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { MoveLeft, Search } from "lucide-react-native";
@@ -15,12 +15,23 @@ import ItemCards from "../components/ItemCards";
 import { useAuth } from "../context/AuthContext";
 import { API_URL_DEVICE } from "@env";
 import { ToastAndroid } from "react-native";
+import HorizontalCards from "../components/HorizontalCards";
 
-export default function SearchScreen() {
-  const navigation = useNavigation();
+export default function SearchScreen({ route }) {
+  const { itemData } = route.params;
   const { user } = useAuth();
-  const [text, setText] = useState("");
+  const navigation = useNavigation();
+  console.log("SearchScreen itemData:", itemData);
+  const [text, setText] = useState(itemData || "");
+  const [loading, setLoading] = useState(false);
+  // const [text, setText] = useState("");
   const [fetchedItems, setFetchedItems] = useState([]);
+
+  useEffect(() => {
+    if (itemData && itemData.trim() !== "") {
+      handleSearch();
+    }
+  }, [itemData]);
 
   const handleSearch = async () => {
     try {
@@ -28,6 +39,7 @@ export default function SearchScreen() {
         ToastAndroid.show("Please enter a search term", ToastAndroid.SHORT);
         return;
       }
+      setLoading(true);
       const response = await fetch(
         `${API_URL_DEVICE}/api/map/search_map_based_posts?lat=${user?.latitude}&lng=${user?.longitude}&search=${text}`,
         {
@@ -43,6 +55,8 @@ export default function SearchScreen() {
     } catch (error) {
       ToastAndroid.show("Error searching products", ToastAndroid.SHORT);
       console.error("Search error:", error);
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -91,18 +105,28 @@ export default function SearchScreen() {
         </View>
         <FlatList
           showsVerticalScrollIndicator={false}
-          numColumns={2}
+          numColumns={1}
           data={fetchedItems} // array of items
-          renderItem={({ item }) => <ItemCards item={item} />} // how each item should look
+          renderItem={({ item }) => <HorizontalCards item={item} />} // how each item should look
           keyExtractor={(item) => item.id} // unique key for each item
           contentContainerStyle={{
-            gap: 14,
+            gap: 7,
             paddingTop: 0,
             paddingBottom: 120,
           }}
-          columnWrapperStyle={{
-            gap: 8,
-          }}
+          // columnWrapperStyle={{
+          //   gap: 8,
+          // }}
+          ListEmptyComponent={
+            fetchedItems.length === 0 ? (
+              <AppText
+                style={{ fontFamily: "PoppinsMedium" }}
+                className="text-white text-xl"
+              >
+                No results found.
+              </AppText>
+            ) : null
+          }
         />
       </View>
     </SafeAreaView>

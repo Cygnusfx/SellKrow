@@ -69,8 +69,9 @@ export default function CategoryScreen() {
                 navigation.navigate("FurnitureScreen");
               else if (item.title === "Clothing")
                 navigation.navigate("ClothingScreen");
-              else if (item.title === "Gaming")
-                navigation.navigate("GamingScreen");
+              else if (item.title === "Gaming") navigation.navigate("GamingScreen");
+              else if (item.title === "Properties")
+                navigation.navigate("PropertyScreen");
               else
                 navigation.navigate("DetailsScreen", {
                   itemData: item,

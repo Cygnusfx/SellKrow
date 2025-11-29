@@ -45,7 +45,9 @@ export default function SideButtons({
           ) : (
             <Image source={icon} className="w-12 h-12" />
           )}
-          <AppText className="text-white text-sm">{title}</AppText>
+          <AppText style={{ width: 80 }} className="text-white text-sm text-center">
+            {title}
+          </AppText>
         </View>
       </TouchableWithoutFeedback>
 
