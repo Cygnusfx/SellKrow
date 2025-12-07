@@ -17,6 +17,7 @@ import { API_URL_DEVICE } from "@env";
 import { useAuth } from "../context/AuthContext";
 import { supabase } from "../context/Supabase";
 import * as FileSystem from "expo-file-system/legacy";
+import { useNotificationsContext } from "../context/NotificationsProvider";
 
 const uploadImage = async (user, images, setUploadedUrls) => {
   try {
@@ -73,6 +74,7 @@ export default function UserSelectionScreen({ route }) {
   const { itemData } = route.params;
   console.log("Item Data in UserSelectionScreen:", itemData);
   const navigation = useNavigation();
+  const { sendLocalNotification } = useNotificationsContext();
   const { width, height } = Dimensions.get("window");
   const { user, refreshUser } = useAuth();
   const [isValid, setIsValid] = React.useState(true); // Assume validation is done elsewhere
@@ -128,6 +130,11 @@ export default function UserSelectionScreen({ route }) {
         navigation.reset({
           index: 0,
           routes: [{ name: "Layout", params: { screen: "HomeScreen" } }],
+        });
+        sendLocalNotification({
+          title: "Listing Uploaded!",
+          body: "Your listing is now live.",
+          data: { screen: "Listing" },
         });
       }
       const {

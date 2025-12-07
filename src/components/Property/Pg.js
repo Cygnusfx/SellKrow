@@ -87,7 +87,7 @@ export default function Pg({ pgDataInfo }) {
         setModalData={(data) => {
           if (!data) return; // ⛔ ignore null or empty selection
           const fieldMap = {
-            type: "type",
+            subtype: "subtype",
             bhk: "bhk",
             bathrooms: "bathrooms",
             furnishing: "furnishing",

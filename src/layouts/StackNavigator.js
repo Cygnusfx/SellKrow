@@ -9,6 +9,7 @@ import PriceSelectionScreen from "../screens/PriceSelectionScreen.js";
 import UserSelectionScreen from "../screens/UserSelectionScreen.js";
 import ListingDetailScreen from "../screens/ListingDetailScreen.js";
 import ProfileEditScreen from "../screens/ProfileEditScreen.js";
+import MessageScreen from "../screens/MessageScreen.js";
 
 export default function StackNavigator() {
   const Stack = createStackNavigator();
@@ -22,6 +23,7 @@ export default function StackNavigator() {
       >
         <Stack.Screen name="Layout" component={Layout} />
         <Stack.Screen name="ChatScreen" component={ChatScreen} />
+        <Stack.Screen name="MessageScreen" component={MessageScreen} />
         <Stack.Screen name="ImageScreen" component={ImageSelectionScreen} />
         <Stack.Screen
           name="SelectLocationScreen"

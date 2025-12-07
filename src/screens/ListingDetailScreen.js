@@ -142,7 +142,9 @@ Price: ₹ [Enter Price] (Negotiable)
   useEffect(() => {
     fetchItemDetails();
     if (user && item && initialLiked === false) {
-      const userHadLiked = user?.likes?.some((like) => like?.listing?.likes.some((like) => like.listingId === item.id));
+      const userHadLiked = user?.likes?.some((like) =>
+        like?.listing?.likes.some((like) => like.listingId === item.id)
+      );
       // console.log("User had liked:", userHadLiked);
       // const liked = item?.likes.some((like) => like.userId === user.id);
       setIsLiked(userHadLiked);
@@ -280,7 +282,7 @@ Price: ₹ [Enter Price] (Negotiable)
               borderTopEndRadius: 30,
               borderTopStartRadius: 30,
               zIndex: 40,
-              paddingBottom: 100,
+              paddingBottom: 200,
             }}
             className="flex flex-col gap-0 bg-black rounded-xl px-6 py-4"
           >
@@ -456,14 +458,24 @@ Price: ₹ [Enter Price] (Negotiable)
         >
           <TouchableOpacity
             style={{ width: (width - 48) / 2 - 4 }}
-            onPress={() => handleLogin()}
+            onPress={() => {
+              const user = {
+                id: fetchedItem?.user?.id,
+                authorName: fetchedItem?.user?.authorName,
+                avatarUrl: fetchedItem?.user?.avatarUrl,
+              };
+              navigation.navigate("MessageScreen", {
+                receiverId: fetchedItem?.user?.id,
+                user,
+              });
+            }}
             className="bg-listBut py-4 rounded-full items-center justify-center mb-3"
           >
             <AppText className="text-white text-lg font-medium">Chat</AppText>
           </TouchableOpacity>
           <TouchableOpacity
             style={{ width: (width - 48) / 2 - 4 }}
-            onPress={() => handleLogin()}
+            // onPress={() => handleLogin()}
             className="bg-listBut  py-4 rounded-full items-center justify-center mb-3"
           >
             <AppText className="text-white text-lg font-medium">

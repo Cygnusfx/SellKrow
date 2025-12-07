@@ -47,10 +47,10 @@ export const ModalContext = ({
   selectedCluster,
   setSelectedCluster,
 }) => {
+  const navigation = useNavigation();
   const { width, height } = Dimensions.get("window");
   const newWidth = width * 0.4;
   const newHeight = (newWidth * 4) / 5;
-  const navigation = useNavigation();
   return (
     <Modal
       animationType="slide"
@@ -65,7 +65,7 @@ export const ModalContext = ({
     >
       <View className="flex-1 justify-center">
         <View
-          style={{ height: height * 0.3, width: width }}
+          style={{ width: width }}
           className="absolute bottom-0 flex flex-col gap-4 bg-black rounded-t-3xl px-4 py-6"
         >
           <View className="flex flex-row gap-5">

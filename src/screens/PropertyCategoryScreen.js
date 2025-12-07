@@ -4,6 +4,7 @@ import {
   TouchableOpacity,
   TouchableHighlight,
   Image,
+  FlatList,
 } from "react-native";
 import React from "react";
 import AppText from "../components/AppText";
@@ -63,9 +64,55 @@ export default function PropertyCategoryScreen() {
           >
             <MoveLeft size={40} color="white" strokeWidth={1.5} />
           </TouchableOpacity>
-          <AppText className="text-white text-2xl font-medium">Properties</AppText>
+          <AppText className="text-white text-2xl font-medium">
+            Properties
+          </AppText>
         </View>
-        <View className="mt-0">
+        <View className="pb-20">
+          <FlatList
+            showsVerticalScrollIndicator={false}
+            numColumns={1}
+            data={ItemsDetails} // array of items
+            keyExtractor={(item) => item.id}
+            contentContainerStyle={{
+              paddingBottom: 40,
+            }}
+            renderItem={({ item }) => (
+              <View className="flex flex-col gap-1">
+                <TouchableOpacity
+                  onPress={() => {
+                    navigation.navigate("DetailsScreen", {
+                      itemData: { title: item.title },
+                      context: "Properties",
+                    });
+                  }}
+                  className="rounded-lg mt-1"
+                >
+                  <View className="flex flex-row justify-between items-center gap-4 py-5 px-2">
+                    <View className="flex flex-row items-center gap-4">
+                      <View className="rounded-full bg-card w-16 h-16 items-center justify-center">
+                        <Image
+                          source={icons[item.icon]}
+                          className={`w-11 h-11`}
+                        />
+                      </View>
+                      <AppText className="text-white text-lg font-regular">
+                        {item.title}
+                      </AppText>
+                    </View>
+                    <ChevronRight size={24} color="white" strokeWidth={1.5} />
+                  </View>
+                </TouchableOpacity>
+                {item.id !== ItemsDetails.length && (
+                  <View
+                    style={{ height: 1, backgroundColor: "#808080" }}
+                  ></View>
+                )}
+              </View>
+            )}
+          />
+        </View>
+        {/* <View className="mt-0">
           {ItemsDetails?.map((category, index) => (
             <View key={index} className="flex flex-col gap-1">
               <TouchableOpacity
@@ -100,7 +147,7 @@ export default function PropertyCategoryScreen() {
               <View style={{ height: 1, backgroundColor: "#808080" }}></View>
             </View>
           ))}
-        </View>
+        </View> */}
       </View>
     </SafeAreaView>
   );

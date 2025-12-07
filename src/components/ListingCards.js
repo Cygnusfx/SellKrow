@@ -30,7 +30,13 @@ export function formatReadableDate(isoDate) {
   return `${day} ${month} ${year}`;
 }
 
-export default function ListingCards({ item, context, onClose }) {
+export default function ListingCards({
+  item,
+  context,
+  onClose,
+  setVisible,
+  setSelectedItem,
+}) {
   const navigation = useNavigation();
   const { width, height } = Dimensions.get("window");
   const newWidth = width * 0.37;
@@ -80,7 +86,12 @@ export default function ListingCards({ item, context, onClose }) {
                 {/* <AppText className="text-money text-md font-bold">/day</AppText> */}
               </View>
               {context === "listing" ? (
-                <TouchableOpacity onPress={() => {}}>
+                <TouchableOpacity
+                  onPress={() => {
+                    setVisible(true);
+                    setSelectedItem(item.id);
+                  }}
+                >
                   <View className="flex justify-center items-center p-2 bg-interactButton rounded-xl border border-stroke">
                     <EllipsisVertical
                       size={14}
@@ -147,7 +158,9 @@ export default function ListingCards({ item, context, onClose }) {
             {formatReadableDate(item?.endingDate)}
           </AppText>
           <View className="flex flex-row items-center gap-2 ml-auto px-4 py-0 bg-card rounded-full">
-            <AppText className="text-green-400 text-md mt-1">
+            <AppText
+              className={`${item.status === "Expired" ? "text-red-400" : "text-green-400"} text-md mt-1`}
+            >
               {item.status}
             </AppText>
           </View>

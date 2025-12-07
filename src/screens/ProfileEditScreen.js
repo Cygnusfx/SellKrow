@@ -8,6 +8,9 @@ import {
   ToastAndroid,
   Alert,
   Image,
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
 } from "react-native";
 import React, { useState } from "react";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -264,101 +267,118 @@ export default function ProfileEditScreen() {
   };
   return (
     <SafeAreaView edges={["top"]} className="flex-1 bg-background">
-      <View className="flex flex-col px-4 py-4">
-        <View className="flex flex-row items-center py-2 gap-3">
-          <TouchableOpacity
-            onPress={() => {
-              navigation.goBack();
-            }}
-            className="overflow-hidden rounded-lg"
-          >
-            <MoveLeft size={40} color="white" strokeWidth={1.5} />
-          </TouchableOpacity>
-          <AppText
-            style={{ fontFamily: "PoppinsMedium" }}
-            className="text-white text-2xl"
-          >
-            Profile Edit
-          </AppText>
-        </View>
-        <View className="flex flex-col items-center justify-center">
-          <View>
+      <KeyboardAvoidingView
+        style={{ flex: 1 }}
+        behavior={Platform.OS === "ios" ? "padding" : "height"}
+        keyboardVerticalOffset={Platform.OS === "ios" ? 0 : 70}
+        // ↑ adjust this if toolbar/header exists
+      >
+        <View className="flex flex-col px-4 py-4">
+          <View className="flex flex-row items-center py-2 gap-3">
             <TouchableOpacity
               onPress={() => {
-                pickImage(user, setImage, setUploadedUrl, refreshUser);
+                navigation.goBack();
               }}
               className="overflow-hidden rounded-lg"
             >
-              {!uploadedUrl && !image.uri && !user?.avatarUrl ? (
-                <View
-                  style={{
-                    width: width * 0.3,
-                    height: width * 0.3,
-                    borderRadius: 50,
-                  }}
-                  className="rounded-full bg-black border-2 border-dashed border-gray-500 flex items-center justify-center"
-                >
-                  <Camera size={40} color="white" strokeWidth={1.5} />
-                </View>
-              ) : (
-                <View
-                  style={{ width: width * 0.3, height: width * 0.3, borderRadius: 50 }}
-                  className="rounded-full "
-                >
-                  <Image
-                    source={{ uri: uploadedUrl || user?.avatarUrl }}
-                    style={{
-                      resizeMode: "cover",
-                      height: width * 0.3,
-                      width: width * 0.3,
-                    }}
-                    className="rounded-full "
-                  />
-                </View>
-              )}
+              <MoveLeft size={40} color="white" strokeWidth={1.5} />
             </TouchableOpacity>
-            <TouchableOpacity
-              onPress={() => {
-                deleteImage(user, setImage, setUploadedUrl, refreshUser);
-              }}
-              className="overflow-hidden rounded-lg"
+            <AppText
+              style={{ fontFamily: "PoppinsMedium" }}
+              className="text-white text-2xl"
             >
-              <AppText className="text-red-500 text-xl text-center mt-2">
-                Delete
-              </AppText>
-            </TouchableOpacity>
+              Profile Edit
+            </AppText>
           </View>
 
-          <View className=" w-full flex flex-col gap-3 justify-center mt-6">
-            {["name", "username", "description"].map((field) => (
-              <View key={field}>
-                <AppText key={field} className="text-white text-lg mb-1">
-                  {field.charAt(0).toUpperCase() + field.slice(1)}
-                </AppText>
-                <TextInput
-                  value={formData[field]}
-                  onChangeText={(value) => handleChange(field, value)}
-                  placeholder={`${field === "username" ? `@${user?.username}` : field === "name" ? user?.authorName : field === "description" ? user?.description : ""}`}
-                  placeholderTextColor="#999"
-                  style={{ borderColor: "#444" }}
-                  className=" text-white bg-card2 px-6 py-4 rounded-full text-lg"
-                />
+          <ScrollView
+            showsVerticalScrollIndicator={false}
+            contentContainerStyle={{ paddingBottom: 150 }}
+          >
+            <View className="flex flex-col items-center justify-center">
+              <View>
+                <TouchableOpacity
+                  onPress={() => {
+                    pickImage(user, setImage, setUploadedUrl, refreshUser);
+                  }}
+                  className="overflow-hidden rounded-lg"
+                >
+                  {!uploadedUrl && !image.uri && !user?.avatarUrl ? (
+                    <View
+                      style={{
+                        width: width * 0.3,
+                        height: width * 0.3,
+                        borderRadius: 50,
+                      }}
+                      className="rounded-full bg-black border-2 border-dashed border-gray-500 flex items-center justify-center"
+                    >
+                      <Camera size={40} color="white" strokeWidth={1.5} />
+                    </View>
+                  ) : (
+                    <View
+                      style={{
+                        width: width * 0.3,
+                        height: width * 0.3,
+                        borderRadius: 50,
+                      }}
+                      className="rounded-full "
+                    >
+                      <Image
+                        source={{ uri: uploadedUrl || user?.avatarUrl }}
+                        style={{
+                          resizeMode: "cover",
+                          height: width * 0.3,
+                          width: width * 0.3,
+                        }}
+                        className="rounded-full "
+                      />
+                    </View>
+                  )}
+                </TouchableOpacity>
+                <TouchableOpacity
+                  onPress={() => {
+                    deleteImage(user, setImage, setUploadedUrl, refreshUser);
+                  }}
+                  className="overflow-hidden rounded-lg"
+                >
+                  <AppText className="text-red-500 text-xl text-center mt-2">
+                    Delete
+                  </AppText>
+                </TouchableOpacity>
               </View>
-            ))}
-            <TouchableHighlight
-              disabled={!isValid}
-              onPress={() => {
-                handleSubmit();
-              }}
-              className={`rounded-full mt-4 p-4 ${isValid ? "bg-listBut" : "bg-gray-500"} items-center justify-center`}
-            >
-              <AppText className="text-white text-lg font-medium">
-                Save edit
-              </AppText>
-            </TouchableHighlight>
-          </View>
+
+              <View className=" w-full flex flex-col gap-3 justify-center mt-6">
+                {["name", "username", "description"].map((field) => (
+                  <View key={field}>
+                    <AppText key={field} className="text-white text-lg mb-1">
+                      {field.charAt(0).toUpperCase() + field.slice(1)}
+                    </AppText>
+                    <TextInput
+                      value={formData[field]}
+                      onChangeText={(value) => handleChange(field, value)}
+                      placeholder={`${field === "username" ? `@${user?.username}` : field === "name" ? user?.authorName : field === "description" ? user?.description : ""}`}
+                      placeholderTextColor="#999"
+                      style={{ borderColor: "#444" }}
+                      className=" text-white bg-card2 px-6 py-4 rounded-full text-lg"
+                    />
+                  </View>
+                ))}
+                <TouchableHighlight
+                  disabled={!isValid}
+                  onPress={() => {
+                    handleSubmit();
+                  }}
+                  className={`rounded-full mt-4 p-4 ${isValid ? "bg-listBut" : "bg-gray-500"} items-center justify-center`}
+                >
+                  <AppText className="text-white text-lg font-medium">
+                    Save edit
+                  </AppText>
+                </TouchableHighlight>
+              </View>
+            </View>
+          </ScrollView>
         </View>
-      </View>
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 }

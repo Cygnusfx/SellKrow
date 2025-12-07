@@ -62,6 +62,7 @@ export default function DraggableBottomSheet({ children }) {
         height: VISIBLE_HEIGHT,
         transform: [{ translateY }],
         zIndex: 40,
+        
       }}
     >
       <View onLayout={(e) => setContentHeight(e.nativeEvent.layout.height)}>

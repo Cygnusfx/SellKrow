@@ -1,4 +1,10 @@
-import { View, Text, Dimensions, ScrollView } from "react-native";
+import {
+  View,
+  Text,
+  Dimensions,
+  ScrollView,
+  
+} from "react-native";
 import React, { useEffect, useState } from "react";
 import { Chip, TextInput } from "react-native-paper";
 import ModalInfo from "../ModalInfo";

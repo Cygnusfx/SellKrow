@@ -7,6 +7,8 @@ import {
   Dimensions,
   TouchableHighlight,
   ScrollView,
+  KeyboardAvoidingView,
+  Platform,
 } from "react-native";
 import React, { useState } from "react";
 import AppText from "../components/AppText";
@@ -62,71 +64,80 @@ export default function DetailsScreen({ route }) {
           </TouchableOpacity>
           <AppText className="text-white text-2xl font-medium">Details</AppText>
         </View>
-        <ScrollView
-          showsVerticalScrollIndicator={false}
-          contentContainerStyle={{ alignItems: "center", paddingBottom: 150 }}
+        <KeyboardAvoidingView
+          style={{ flex: 1 }}
+          behavior={Platform.OS === "ios" ? "padding" : "height"}
+          keyboardVerticalOffset={Platform.OS === "ios" ? 0 : 70}
+          // ↑ adjust this if toolbar/header exists
         >
-          <View
-            style={{ width: "100%" }}
-            className="flex flex-col items-center justify-center gap-6"
+          <ScrollView
+            showsVerticalScrollIndicator={false}
+            contentContainerStyle={{ alignItems: "center", paddingBottom: 150 }}
           >
-            {/* CARS */}
-            {context === "Cars" && itemData.title === "Cars" && (
-              <CarsInfo carDataInfo={setData} />
-            )}
-            {/* BIKES */}
-            {context === "Bikes" && itemData.title === "Motorcycles" && (
-              <MotorcyclesInfo motorcyclesDataInfo={setData} />
-            )}
-            {context === "Bikes" && itemData.title === "Scooters" && (
-              <MotorcyclesInfo motorcyclesDataInfo={setData} />
-            )}
-            {context === "Bikes" && itemData.title === "Bicycles" && (
-              <BicyclesInfo bicyclesDataInfo={setData} />
-            )}
-            {/* Mobiles */}
-            {context === "Mobiles" && itemData.title === "Mobile Phones" && (
-              <PhoneInfo phoneDataInfo={setData} />
-            )}
-            {context === "Mobiles" && itemData.title === "Accessories" && (
-              <Accessories accessoriesDataInfo={setData} />
-            )}
-            {context === "Mobiles" && itemData.title === "Tablets" && (
-              <Tablets tabletDataInfo={setData} />
-            )}
-            {/* Gaming */}
-            {context === "Gaming" && itemData.title === "Consoles" && (
-              <GamingInfo gamingDataInfo={setData} />
-            )}
-            {/* Property */}
-            {context === "Properties" &&
-              itemData.title === "For Sale: House & Apartments" && (
-                <HouseSale houseDataInfo={setData} />
+            <View
+              style={{ width: "100%" }}
+              className="flex flex-col items-center justify-center gap-6"
+            >
+              {/* CARS */}
+              {context === "Cars" && itemData.title === "Cars" && (
+                <CarsInfo carDataInfo={setData} />
               )}
-            {context === "Properties" &&
-              itemData.title === "For Rent: House & Apartments" && (
-                <HouseRent houseDataInfo={setData} />
+              {/* BIKES */}
+              {context === "Bikes" && itemData.title === "Motorcycles" && (
+                <MotorcyclesInfo motorcyclesDataInfo={setData} />
               )}
-            {context === "Properties" && itemData.title === "Land & Plots" && (
-              <LandPlot landPlotDataInfo={setData} />
-            )}
-            {context === "Properties" &&
-              itemData.title === "For Sale: Shops & Offices" && (
-                <ShopRent shopDataInfo={setData} />
+              {context === "Bikes" && itemData.title === "Scooters" && (
+                <MotorcyclesInfo motorcyclesDataInfo={setData} />
               )}
-            {context === "Properties" &&
-              itemData.title === "For Rent: Shops & Offices" && (
-                <ShopRent shopDataInfo={setData} />
+              {context === "Bikes" && itemData.title === "Bicycles" && (
+                <BicyclesInfo bicyclesDataInfo={setData} />
               )}
-            {context === "Properties" && itemData.title === "PG & Hostel" && (
-              <Pg pgDataInfo={setData} />
-            )}
-            {context === "Properties" && itemData.title === "Guest Houses" && (
-              <GuestHouse guestHouseDataInfo={setData} />
-            )}
-            <AdInfo adDataInfo={setAdData} />
-          </View>
-        </ScrollView>
+              {/* Mobiles */}
+              {context === "Mobiles" && itemData.title === "Mobile Phones" && (
+                <PhoneInfo phoneDataInfo={setData} />
+              )}
+              {context === "Mobiles" && itemData.title === "Accessories" && (
+                <Accessories accessoriesDataInfo={setData} />
+              )}
+              {context === "Mobiles" && itemData.title === "Tablets" && (
+                <Tablets tabletDataInfo={setData} />
+              )}
+              {/* Gaming */}
+              {context === "Gaming" && itemData.title === "Consoles" && (
+                <GamingInfo gamingDataInfo={setData} />
+              )}
+              {/* Property */}
+              {context === "Properties" &&
+                itemData.title === "For Sale: House & Apartments" && (
+                  <HouseSale houseDataInfo={setData} />
+                )}
+              {context === "Properties" &&
+                itemData.title === "For Rent: House & Apartments" && (
+                  <HouseRent houseDataInfo={setData} />
+                )}
+              {context === "Properties" &&
+                itemData.title === "Land & Plots" && (
+                  <LandPlot landPlotDataInfo={setData} />
+                )}
+              {context === "Properties" &&
+                itemData.title === "For Sale: Shops & Offices" && (
+                  <ShopRent shopDataInfo={setData} />
+                )}
+              {context === "Properties" &&
+                itemData.title === "For Rent: Shops & Offices" && (
+                  <ShopRent shopDataInfo={setData} />
+                )}
+              {context === "Properties" && itemData.title === "PG & Hostel" && (
+                <Pg pgDataInfo={setData} />
+              )}
+              {context === "Properties" &&
+                itemData.title === "Guest Houses" && (
+                  <GuestHouse guestHouseDataInfo={setData} />
+                )}
+              <AdInfo adDataInfo={setAdData} />
+            </View>
+          </ScrollView>
+        </KeyboardAvoidingView>
         <TouchableHighlight
           disabled={!isValid}
           onPress={() => {
