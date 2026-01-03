@@ -14,7 +14,7 @@ export default function ListingScreen() {
   const [visible, setVisible] = useState(false);
   const [selectedItem, setSelectedItem] = useState(null);
 
-  console.log("selectedItem:", selectedItem);
+  // console.log("selectedItem:", selectedItem);
 
 
 

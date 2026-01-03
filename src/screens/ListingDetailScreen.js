@@ -51,6 +51,7 @@ export default function ListingDetailScreen({ route }) {
   const { width, height } = Dimensions.get("window");
   const [isLiked, setIsLiked] = React.useState(false);
   const [initialLiked, setInitialLiked] = React.useState(false);
+  const [isMyPost, setIsMyPost] = React.useState(false);
   const [loading, setLoading] = React.useState(false);
   const [isRefreshing, setIsRefreshing] = useState(false);
   const styles = StyleSheet.create({
@@ -151,6 +152,15 @@ Price: ₹ [Enter Price] (Negotiable)
       setInitialLiked(true);
     }
   }, [item, user]);
+
+  useEffect(() => {
+    if (user && fetchedItem) {
+      const myPost = user?.listings?.some(
+        (listing) => listing.id === fetchedItem.id
+      );
+      setIsMyPost(myPost);
+    }
+  }, [user, fetchedItem]);
 
   const fetchItemDetails = async () => {
     try {
@@ -456,32 +466,49 @@ Price: ₹ [Enter Price] (Negotiable)
           }}
           className="absolute -bottom-1 w-full bg-background px-6 flex flex-row justify-between items-center z-50"
         >
-          <TouchableOpacity
-            style={{ width: (width - 48) / 2 - 4 }}
-            onPress={() => {
-              const user = {
-                id: fetchedItem?.user?.id,
-                authorName: fetchedItem?.user?.authorName,
-                avatarUrl: fetchedItem?.user?.avatarUrl,
-              };
-              navigation.navigate("MessageScreen", {
-                receiverId: fetchedItem?.user?.id,
-                user,
-              });
-            }}
-            className="bg-listBut py-4 rounded-full items-center justify-center mb-3"
-          >
-            <AppText className="text-white text-lg font-medium">Chat</AppText>
-          </TouchableOpacity>
-          <TouchableOpacity
-            style={{ width: (width - 48) / 2 - 4 }}
-            // onPress={() => handleLogin()}
-            className="bg-listBut  py-4 rounded-full items-center justify-center mb-3"
-          >
-            <AppText className="text-white text-lg font-medium">
-              Make Offer
-            </AppText>
-          </TouchableOpacity>
+          {isMyPost ? (
+            <TouchableOpacity
+              style={{ width: width - 48 }}
+              // onPress={() => handleLogin()}
+              className="bg-listBut  py-4 rounded-full items-center justify-center mb-3"
+            >
+              <AppText className="text-white text-lg font-medium">
+                Sold Out
+              </AppText>
+            </TouchableOpacity>
+          ) : (
+            <View className="flex flex-row justify-between w-full">
+              <TouchableOpacity
+                style={{ width: (width - 48) / 2 - 4 }}
+                onPress={() => {
+                  const user = {
+                    id: fetchedItem?.user?.id,
+                    authorName: fetchedItem?.user?.authorName,
+                    avatarUrl: fetchedItem?.user?.avatarUrl,
+                  };
+                  navigation.navigate("MessageScreen", {
+                    receiverId: fetchedItem?.user?.id,
+                    user,
+                    postId: fetchedItem?.id,
+                  });
+                }}
+                className="bg-listBut py-4 rounded-full items-center justify-center mb-3"
+              >
+                <AppText className="text-white text-lg font-medium">
+                  Chat
+                </AppText>
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={{ width: (width - 48) / 2 - 4 }}
+                // onPress={() => handleLogin()}
+                className="bg-listBut  py-4 rounded-full items-center justify-center mb-3"
+              >
+                <AppText className="text-white text-lg font-medium">
+                  Make Offer
+                </AppText>
+              </TouchableOpacity>
+            </View>
+          )}
         </View>
       </View>
     </SafeAreaView>

@@ -114,8 +114,13 @@ export default function UserSelectionScreen({ route }) {
           adData: itemData.adData,
           price: parseInt(itemData.price),
           latitude: parseFloat(itemData.location?.latitude ?? user?.latitude),
-          longitude: parseFloat(itemData.location?.longitude ?? user?.longitude),
-          address: { short: address || user?.location || "Not Provided" },
+          longitude: parseFloat(
+            itemData.location?.longitude ?? user?.longitude
+          ),
+          address: {
+            short:
+              itemData?.address || address || user?.location || "Not Provided",
+          },
           startingDate: currentDate,
           endingDate: nextMonthDateISO,
           userId: user.id,

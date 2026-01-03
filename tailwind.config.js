@@ -17,6 +17,7 @@ module.exports = {
         line: "#808080",
         card: "#2F2F2F",
         card2: "#202020",
+        message: "#ff2075",
       },
     },
   },

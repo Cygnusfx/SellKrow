@@ -9,8 +9,9 @@ import {
   ToastAndroid,
   KeyboardAvoidingView,
   Platform,
+  ActivityIndicator,
 } from "react-native";
-import React, { useEffect, useRef, useState } from "react";
+import React, { Activity, useEffect, useRef, useState } from "react";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { MoveLeft, Scroll, Search, Send } from "lucide-react-native";
 import AppText from "../components/AppText";
@@ -18,21 +19,30 @@ import { useNavigation } from "@react-navigation/native";
 import MessageBubble from "../components/MessageBubble";
 import { useSocket } from "../hooks/useSocket";
 import { API_URL_DEVICE } from "@env";
+import ModalForDelete from "../components/ModalForDelete";
+import ModalDeleteConvo from "../components/ModalDeleteConvo";
 
 export default function MessageScreen({ route }) {
-  const { receiverId, user } = route.params;
+  const { receiverId, user, postId } = route.params;
   const navigation = useNavigation();
   const [text, setText] = useState("");
+
   const scrollViewRef = useRef(null);
-  const { initiateSocketConnection, sendMessagge, disconnectSocket, messages } =
-    useSocket();
+  const {
+    initiateSocketConnection,
+    sendMessagge,
+    disconnectSocket,
+    messages,
+    setMessages,
+    loading,
+  } = useSocket();
 
   useEffect(() => {
     // Scroll to bottom when DM opens
     setTimeout(() => {
-      scrollViewRef.current?.scrollToEnd({ animated: false });
+      scrollViewRef.current?.scrollToEnd({ animated: true });
     }, 0);
-    initiateSocketConnection(receiverId);
+    initiateSocketConnection(receiverId, postId);
   }, []);
 
   useEffect(() => {
@@ -50,6 +60,18 @@ export default function MessageScreen({ route }) {
     setText("");
   };
 
+  const handleRemoveMessage = (messageId) => {
+    setMessages((prev) => prev.filter((msg) => msg.id !== messageId));
+  };
+
+  // if (loading) {
+  //   return (
+  //     <View className="flex-1 justify-center items-center bg-background">
+  //       <ActivityIndicator size="large" color="white" />
+  //     </View>
+  //   );
+  // }
+
   return (
     <SafeAreaView edges={["top"]} className="flex-1 bg-background">
       <KeyboardAvoidingView
@@ -64,6 +86,7 @@ export default function MessageScreen({ route }) {
               onPress={() => {
                 navigation.goBack();
                 disconnectSocket();
+                setMessages([]);
               }}
               className="overflow-hidden rounded-lg"
             >
@@ -90,28 +113,38 @@ export default function MessageScreen({ route }) {
             </View>
           </View>
         </View>
-        <ScrollView
-          ref={scrollViewRef}
-          showsVerticalScrollIndicator={false}
-          style={{ flex: 1, marginBottom: 110 }}
-        >
-          <View style={{ flex: 0 }} className="flex flex-col px-4 py-3 gap-2">
-            {messages.map((msg, index) => (
-              <MessageBubble key={index} msg={msg} />
-            ))}
+        {loading && messages ? (
+          <View className="flex justify-center items-center bg-background">
+            <ActivityIndicator size="large" color="white" />
           </View>
-        </ScrollView>
+        ) : (
+          <ScrollView
+            ref={scrollViewRef}
+            showsVerticalScrollIndicator={false}
+            style={{ flex: 1, marginBottom: 110 }}
+          >
+            <View style={{ flex: 0 }} className="flex flex-col px-4 py-3 gap-1">
+              {messages.map((msg, index) => (
+                <MessageBubble
+                  key={index}
+                  msg={msg}
+                  onDelete={handleRemoveMessage}
+                />
+              ))}
+            </View>
+          </ScrollView>
+        )}
         <View
           style={{
             position: "absolute",
             bottom: 0,
             left: 0,
             right: 0,
-            minHeight: 100,
+            minHeight: 0,
             alignItems: "flex-start",
             paddingBottom: 50,
           }}
-          className="flex flex-row items-center px-4 gap-2 bg-card2 py-4"
+          className="flex flex-row items-center px-4 gap-2 bg-background py-4"
         >
           {/* <View className="flex flex-row items-center gap-3"> */}
           {/* <View className="flex flex-col py-2 gap-3"> */}

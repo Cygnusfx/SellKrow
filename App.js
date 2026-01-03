@@ -9,11 +9,17 @@ import AuthStack from "./src/layouts/AuthStack";
 import { Provider as PaperProvider, MD3DarkTheme } from "react-native-paper";
 import { AuthProvider, useAuth } from "./src/context/AuthContext";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
-import { NotificationsProvider } from "./src/context/NotificationsProvider";
+import {
+  NotificationsProvider,
+  useNotificationsContext,
+} from "./src/context/NotificationsProvider";
 import * as Notifications from "expo-notifications";
+import { useSocket } from "./src/hooks/useSocket";
 
 function RootNavigator() {
   const { user } = useAuth();
+  const { sendLocalNotification } = useNotificationsContext();
+  const { socket } = useSocket();
   const [fontsLoaded] = useFonts({
     Poppins: require("./assets/fonts/Poppins-Regular.ttf"),
     PoppinsMedium: require("./assets/fonts/Poppins-Medium.ttf"),
@@ -26,10 +32,35 @@ function RootNavigator() {
   Text.defaultProps.style = { fontFamily: "Poppins" };
 
   useEffect(() => {
+    socket?.connect();
+
+    socket?.on("connect", () => {
+      console.log("SOCKET CONNECTED:", socket.id);
+    });
+
+    socket?.on("dm_notification", (data) => {
+      // console.log("GLOBAL NOTIFICATION:", data);
+
+      setTimeout(() => {
+        sendLocalNotification({
+          title: data.name || "New Message",
+          body: data.messagePreview,
+          data: { screen: "MessageScreen" },
+        });
+      }, 300);
+    });
+
+    return () => {
+      socket?.off("dm_notification");
+      socket?.disconnect();
+    };
+  }, []);
+
+  useEffect(() => {
     // 1. Handler - REQUIRED for foreground banner
     Notifications.setNotificationHandler({
       handleNotification: async () => ({
-        shouldShowAlert: true,
+        shouldShowBanner: true,
         shouldPlaySound: true,
         shouldSetBadge: false,
       }),
@@ -44,7 +75,6 @@ function RootNavigator() {
       importance: Notifications.AndroidImportance.MAX,
     });
   }, []);
-
 
   return (
     <NavigationContainer>
