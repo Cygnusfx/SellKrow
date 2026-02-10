@@ -13,16 +13,21 @@ import {
   ScrollView,
 } from "react-native";
 import * as Location from "expo-location";
+import {
+  MapView,
+  Camera,
+  Images,
+  PointAnnotation,
+  ShapeSource,
+  CircleLayer,
+  RasterSource,
+  RasterLayer,
+  SymbolLayer,
+} from "@maplibre/maplibre-react-native";
+
 import AppText from "../components/AppText";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { SafeAreaView } from "react-native-safe-area-context";
-import MapView, {
-  UrlTile,
-  Marker,
-  Polygon,
-  Circle,
-  Callout,
-} from "react-native-maps";
 import {
   ArrowBigRight,
   EllipsisVertical,
@@ -65,7 +70,7 @@ export const ModalContext = ({
     >
       <View className="flex-1 justify-center">
         <View
-          style={{ width: width }}
+          style={{ width: width, paddingBottom: 44 }}
           className="absolute bottom-0 flex flex-col gap-4 bg-black rounded-t-3xl px-4 py-6"
         >
           <View className="flex flex-row gap-5">
@@ -177,7 +182,7 @@ export const ExpandedModalContext = ({
     >
       <View className="flex-1 justify-center">
         <View
-          style={{ height: height * 0.9, width: width }}
+          style={{ height: height * 0.9, width: width, paddingBottom: 44 }}
           className="absolute bottom-0 flex flex-col gap-4 bg-black rounded-t-3xl px-4 pt-4"
         >
           <TouchableOpacity
@@ -232,6 +237,8 @@ export default function LocationScreen() {
   const newWidth = width * 0.4;
   const newHeight = (newWidth * 4) / 5;
   // console.log(location);
+  const cameraRef = useRef(null);
+
   useEffect(() => {
     (async () => {
       try {
@@ -266,7 +273,7 @@ export default function LocationScreen() {
           headers: {
             "Content-Type": "application/json",
           },
-        }
+        },
       );
       const data = await response.json();
       // console.log("Search results:", data.listings);
@@ -302,7 +309,7 @@ export default function LocationScreen() {
           cluster.latitude,
           cluster.longitude,
           Number(listing.latitude),
-          Number(listing.longitude)
+          Number(listing.longitude),
         );
 
         if (dist <= radiusInMeters) {
@@ -336,11 +343,11 @@ export default function LocationScreen() {
     { id: 7, title: "Furniture", icon: "furniture" },
     { id: 8, title: "See all", icon: "more" },
   ];
-  const icons = {
+  const markerImages = {
     car: require("../../assets/car.png"),
     property: require("../../assets/property.png"),
     mobile: require("../../assets/phone.png"),
-    console: require("../../assets/gaming.png"),
+    gaming: require("../../assets/gaming.png"),
     bike: require("../../assets/bike.png"),
     appliance: require("../../assets/appliances.png"),
     furniture: require("../../assets/sofa.png"),
@@ -353,11 +360,78 @@ export default function LocationScreen() {
     const normalized = category.trim().toLowerCase();
 
     const tab = tabData.find(
-      (t) => t.title.trim().toLowerCase() === normalized
+      (t) => t.title.trim().toLowerCase() === normalized,
     );
 
     return tab ? icons[tab.icon] : icons.more;
   };
+
+  const ICON_SIZES = {
+    car: 0.03,
+    property: 0.03,
+    mobile: 0.02,
+    gaming: 0.08,
+    bike: 0.03,
+    appliance: 0.03,
+    furniture: 0.03,
+    more: 0.03,
+  };
+
+  const latitude = Number(user?.latitude ?? location?.latitude);
+  const longitude = Number(user?.longitude ?? location?.longitude);
+
+  const geoJson = useMemo(
+    () => ({
+      type: "FeatureCollection",
+      features: clusters
+        .map((cluster, index) => {
+          const lat = Number(cluster.latitude);
+          const lng = Number(cluster.longitude);
+
+          if (!Number.isFinite(lat) || !Number.isFinite(lng)) return null;
+
+          const category =
+            cluster.listings[0]?.adData?.category?.toLowerCase() || "more";
+
+          return {
+            type: "Feature",
+            geometry: {
+              type: "Point",
+              coordinates: [lng, lat],
+            },
+            properties: {
+              id: index,
+              isCluster: cluster.listings.length > 1,
+              count: cluster.listings.length,
+              category,
+              iconSize: ICON_SIZES[category] ?? 0.6, // 👈 per marker
+              listings: cluster.listings,
+            },
+          };
+        })
+        .filter(Boolean),
+    }),
+    [clusters],
+  );
+  const userLocationGeoJson = useMemo(
+    () => ({
+      type: "FeatureCollection",
+      features:
+        Number.isFinite(latitude) && Number.isFinite(longitude)
+          ? [
+              {
+                type: "Feature",
+                geometry: {
+                  type: "Point",
+                  coordinates: [longitude, latitude], // lng, lat
+                },
+                properties: {},
+              },
+            ]
+          : [],
+    }),
+    [latitude, longitude],
+  );
 
   // if (!location) {
   //   return (
@@ -366,6 +440,10 @@ export default function LocationScreen() {
   //     </View>
   //   );
   // }
+
+  if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) {
+    return null; // 🚨 prevent map render
+  }
 
   return (
     <SafeAreaView edges={["top"]} className="flex-1 bg-background">
@@ -409,7 +487,7 @@ export default function LocationScreen() {
           className="rounded-full"
         >
           <View className="flex flex-row gap-2 justify-center items-center bg-blue-500 rounded-full h-12 w-12 p-3 ">
-            <Search name="bell" size={22} color="white" />
+            <Search name="search" size={22} color="white" />
           </View>
         </TouchableHighlight>
 
@@ -417,73 +495,104 @@ export default function LocationScreen() {
       </View>
       <MapView
         style={styles.map}
-        region={{
-          latitude: Number(location?.latitude) || Number(user?.latitude),
-          longitude: Number(location?.longitude) || Number(user?.longitude),
-          latitudeDelta: 0.05,
-          longitudeDelta: 0.05,
-        }}
-        showsUserLocation={false}
+        mapStyle="https://basemaps.cartocdn.com/gl/voyager-gl-style/style.json"
       >
-        <UrlTile
-          urlTemplate="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
-          maximumZ={10}
-          tileSize={256}
-        />
-
-        <Circle
-          center={{
-            latitude: Number(user?.latitude) || Number(location?.latitude),
-            longitude: Number(user?.longitude) || Number(location?.longitude),
+        <Camera
+          ref={cameraRef}
+          defaultSettings={{
+            centerCoordinate: [longitude, latitude],
+            zoomLevel: 14,
           }}
-          radius={200} // meters (adjust based on zoom)
-          strokeWidth={2}
-          strokeColor="rgba(0,123,255,0.5)"
-          fillColor="rgba(0,123,255,0.2)"
         />
+        <Images images={markerImages} />
 
-        {/* <Marker
-          coordinate={{
-            latitude: location?.latitude,
-            longitude: location?.longitude,
+        {/* Markers & Clusters */}
+        <ShapeSource
+          id="listings"
+          shape={geoJson}
+          onPress={(e) => {
+            const feature = e.features[0];
+            const props = feature.properties;
+            if (!feature) return;
+
+            const [lng, lat] = feature.geometry.coordinates;
+
+            // animate camera
+            cameraRef.current?.flyTo([lng, lat], 800);
+
+            if (props.isCluster) {
+              setSelectedCluster(props.listings);
+              setIsVisibleExpanded(true);
+            } else {
+              setSelectedListing(props.listings[0]);
+              setVisible(true);
+            }
           }}
-          title="Car"
-          description="Car gg"
-          onPress={() => setVisible(true)}
         >
-          <View
+          <CircleLayer
+            id="marker-bg"
+            sourceID="markers"
             style={{
-              alignItems: "center",
-              justifyContent: "center",
+              circleRadius: ["get", "isCluster"], // dynamic size
+              circleColor: "#2563eb",
+              circleOpacity: 0.95,
+              circleStrokeWidth: 2,
+              circleStrokeColor: "#fff",
+              circleRadius: 18,
+              circleOpacity: 0.9,
             }}
-            className="flex h-9 w-9 rounded-md items-center justify-center"
-          >
-            <Image
-              source={require("../../assets/car.png")}
-              className="w-10 h-10"
-              resizeMode="cover"
-            />
-          </View>
-        </Marker> */}
-        {clusters.map((cluster, index) => {
-          const isCluster = cluster.listings.length > 1;
+          />
 
+          {/* SINGLE MARKERS */}
+          <SymbolLayer
+            id="markers"
+            filter={["!", ["get", "isCluster"]]}
+            style={{
+              iconImage: ["get", "category"], // matches Images keys
+              iconSize: ["get", "iconSize"],
+              iconAllowOverlap: true,
+            }}
+          />
+
+          {/* CLUSTERS */}
+          <SymbolLayer
+            id="cluster-count"
+            filter={["get", "isCluster"]}
+            style={{
+              textField: ["get", "count"],
+              textSize: 12,
+              textColor: "#ffffff",
+            }}
+          />
+        </ShapeSource>
+
+        {/* User location */}
+        <ShapeSource id="user-location-source" shape={userLocationGeoJson}>
+          <CircleLayer
+            id="user-location-bg"
+            style={{
+              circleRadius: 50,
+              circleColor: "rgba(0,123,255,0.2)",
+              circleStrokeColor: "rgba(0,123,255,0.5)",
+              circleStrokeWidth: 2,
+            }}
+          />
+        </ShapeSource>
+
+        {/* {clusters.map((cluster, index) => {
+          const clat = Number(cluster.latitude);
+          const clng = Number(cluster.longitude);
+          const isCluster = cluster.listings.length > 1;
           if (isCluster) {
             return (
-              <Marker
-                key={`cluster-${index}`}
-                coordinate={{
-                  latitude: Number(cluster?.latitude),
-                  longitude: Number(cluster?.longitude),
-                }}
-                onPress={() => {
+              <PointAnnotation
+                key={`marker-${index}`}
+                id={`marker-${index}-${clat}-${clng}`}
+                coordinate={[clng, clat]}
+                onSelected={() => {
                   if (isVisibleExpanded) return;
-
-                  requestAnimationFrame(() => {
-                    setSelectedCluster(cluster?.listings);
-                    setIsVisibleExpanded(true);
-                  });
-                  // console.log("Cluster clicked", cluster?.listings);
+                  setSelectedCluster(cluster?.listings);
+                  setIsVisibleExpanded(true);
                 }}
               >
                 <View style={styles.cluster}>
@@ -491,27 +600,23 @@ export default function LocationScreen() {
                     {cluster?.listings?.length}
                   </Text>
                 </View>
-              </Marker>
+              </PointAnnotation>
             );
           }
-
-          // ✅ Single listing marker
           const listing = cluster?.listings[0];
 
-          return (
-            <Marker
-              key={listing.id}
-              coordinate={{
-                latitude: Number(cluster.latitude),
-                longitude: Number(cluster.longitude),
-              }}
-              onPress={() => {
-                if (visible) return;
+          if (!Number.isFinite(clat) || !Number.isFinite(clng)) return null;
 
-                requestAnimationFrame(() => {
-                  setSelectedListing(listing);
-                  setVisible(true);
-                });
+          return (
+            <PointAnnotation
+              key={`marker-${index}`}
+              id={`marker-${index}-${clat}-${clng}`}
+              coordinate={[clng, clat]}
+              onSelected={() => {
+                if (visible) return;
+                console.log("Selected listing:", listing);
+                setSelectedListing(listing);
+                setVisible(true);
               }}
             >
               <View style={styles.markerContainer}>
@@ -521,9 +626,9 @@ export default function LocationScreen() {
                   resizeMode="contain"
                 />
               </View>
-            </Marker>
+            </PointAnnotation>
           );
-        })}
+        })} */}
       </MapView>
     </SafeAreaView>
   );
@@ -546,7 +651,7 @@ const styles = StyleSheet.create({
   clusterText: {
     color: "#fff",
     fontWeight: "bold",
-    fontSize: 10,
+    fontSize: 14,
   },
   markerContainer: {
     backgroundColor: "#fff",

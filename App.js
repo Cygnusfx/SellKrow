@@ -1,5 +1,7 @@
-import { NavigationContainer } from "@react-navigation/native";
 import "./global.css";
+import { NavigationContainer } from "@react-navigation/native";
+import * as SplashScreen from "expo-splash-screen";
+SplashScreen.preventAutoHideAsync();
 import { useEffect, useState } from "react";
 import { Text } from "react-native";
 import { useFonts } from "expo-font";
@@ -15,9 +17,10 @@ import {
 } from "./src/context/NotificationsProvider";
 import * as Notifications from "expo-notifications";
 import { useSocket } from "./src/hooks/useSocket";
+import EntryNavigator from "./src/layouts/EntryNavigator";
 
 function RootNavigator() {
-  const { user } = useAuth();
+  const { user, loading } = useAuth();
   const { sendLocalNotification } = useNotificationsContext();
   const { socket } = useSocket();
   const [fontsLoaded] = useFonts({
@@ -76,15 +79,39 @@ function RootNavigator() {
     });
   }, []);
 
+  if (loading || user === undefined) return null; // splash only
   return (
-    <NavigationContainer>
-      <SafeAreaProvider>
-        <PaperProvider theme={MD3DarkTheme}>
-          {user ? <StackNavigator /> : <AuthStack />}
-        </PaperProvider>
-      </SafeAreaProvider>
-    </NavigationContainer>
+    // <NavigationContainer>
+    <SafeAreaProvider>
+      <PaperProvider theme={MD3DarkTheme}>
+        {user ? <StackNavigator /> : <EntryNavigator />}
+      </PaperProvider>
+    </SafeAreaProvider>
+    // </NavigationContainer>
   );
+}
+
+function AppContent() {
+  const { loading } = useAuth();
+
+  const [fontsLoaded] = useFonts({
+    Poppins: require("./assets/fonts/Poppins-Regular.ttf"),
+    PoppinsMedium: require("./assets/fonts/Poppins-Medium.ttf"),
+    PoppinsSemiBold: require("./assets/fonts/Poppins-SemiBold.ttf"),
+    PoppinsBold: require("./assets/fonts/Poppins-Bold.ttf"),
+  });
+
+  useEffect(() => {
+    if (!loading && fontsLoaded) {
+      SplashScreen.hideAsync();
+    }
+  }, [loading, fontsLoaded]);
+
+  if (loading || !fontsLoaded) {
+    return null; // SPLASH stays
+  }
+
+  return <RootNavigator />;
 }
 
 export default function App() {
@@ -92,7 +119,9 @@ export default function App() {
     <AuthProvider>
       <GestureHandlerRootView style={{ flex: 1 }}>
         <NotificationsProvider>
-          <RootNavigator />
+          <NavigationContainer>
+            <AppContent />
+          </NavigationContainer>
         </NotificationsProvider>
       </GestureHandlerRootView>
     </AuthProvider>

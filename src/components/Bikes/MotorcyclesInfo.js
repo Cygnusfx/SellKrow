@@ -5,8 +5,10 @@ import { TextInput } from "react-native-paper";
 
 export default function MotorcyclesInfo({ motorcyclesDataInfo }) {
   const [visible, setVisible] = useState(false);
+  const [brandInput, setBrandInput] = useState("");
   const [MotorcyclesData, setMotorcyclesData] = useState({
     brand: "",
+    model: "",
     year: "",
     fuel: "",
     driven: "",
@@ -20,6 +22,22 @@ export default function MotorcyclesInfo({ motorcyclesDataInfo }) {
     if (field === "year") {
       // Limit to 4 characters for year
       if (value.length > 4) return;
+    }
+
+    if (field === "brand") {
+      setBrandInput(value); // 🔹 keep raw text exactly as typed
+
+      const [brand = "", model = ""] = value
+        .split("/")
+        .slice(0, 2)
+        .map((item) => item.trim());
+
+      setMotorcyclesData((prev) => ({
+        ...prev,
+        brand,
+        model,
+      }));
+      return;
     }
     setMotorcyclesData({ ...MotorcyclesData, [field]: value });
   };
@@ -44,7 +62,7 @@ export default function MotorcyclesInfo({ motorcyclesDataInfo }) {
         <TextInput
           label="Brand/Model *"
           mode="flat" // use "outlined" if you prefer a boxed look
-          value={MotorcyclesData.brand}
+          value={brandInput}
           onChangeText={(text) => handleInputChange("brand", text)}
           numberOfLines={1}
           textColor="#ffffff"

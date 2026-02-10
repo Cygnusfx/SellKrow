@@ -159,7 +159,7 @@ export default function ListingCards({
           </AppText>
           <View className="flex flex-row items-center gap-2 ml-auto px-4 py-0 bg-card rounded-full">
             <AppText
-              className={`${item.status === "Expired" ? "text-red-400" : "text-green-400"} text-md mt-1`}
+              className={`${item.status === "Expired" ? "text-red-400" : item.status === "Sold" ? "text-blue-400" : "text-green-400"} text-md mt-1`}
             >
               {item.status}
             </AppText>

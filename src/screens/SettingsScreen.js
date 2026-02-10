@@ -1,16 +1,28 @@
-import { View, Text, TouchableHighlight, TouchableOpacity } from "react-native";
+import {
+  View,
+  Text,
+  TouchableHighlight,
+  TouchableOpacity,
+  ActivityIndicator,
+  ToastAndroid,
+} from "react-native";
 import React from "react";
 import AppText from "../components/AppText";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { ChevronRight, MoveLeft } from "lucide-react-native";
 import { useNavigation } from "@react-navigation/native";
 import { useAuth } from "../context/AuthContext";
+import ModalForDeleteAccount from "../components/ModalForDeleteAccount";
 
 export default function SettingsScreen() {
   const navigation = useNavigation();
-  const { logout } = useAuth();
+  const { user, logout, logOutLoading } = useAuth();
+
+  const [visible, setVisible] = React.useState(false);
+
   return (
     <SafeAreaView edges={["top"]} className="flex-1 bg-background">
+      <ModalForDeleteAccount visible={visible} setVisible={setVisible} />
       <View className="flex flex-col px-4 py-4">
         <View className="flex flex-row items-center py-2 gap-3">
           <TouchableOpacity
@@ -32,7 +44,7 @@ export default function SettingsScreen() {
           {/* <View style={{ height: 1, backgroundColor: "#808080" }}></View> */}
           <TouchableOpacity
             onPress={() => {
-              navigation.navigate("Whishlist");
+              navigation.navigate("ChangePassword");
             }}
             className="rounded-lg"
           >
@@ -66,13 +78,18 @@ export default function SettingsScreen() {
                   Logout
                 </AppText>
               </View>
+              <ActivityIndicator
+                size="small"
+                color="#ffffff"
+                animating={logOutLoading}
+              />
               {/* <ChevronRight size={24} color="white" strokeWidth={1.2} /> */}
             </View>
           </TouchableOpacity>
           <View style={{ height: 1, backgroundColor: "#808080" }}></View>
           <TouchableOpacity
             onPress={() => {
-              navigation.navigate("HelpSupport");
+              setVisible(true);
             }}
             className="rounded-lg"
           >

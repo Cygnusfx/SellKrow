@@ -9,8 +9,11 @@ export default function CarsInfo({ carDataInfo }) {
   const [visible, setVisible] = useState(false);
   const [selectedField, setSelectedField] = useState(null);
   const [transmissionOptions, setTransmissionOptions] = useState(false);
+  const [brandInput, setBrandInput] = useState("");
   const [carData, setCarData] = useState({
     brand: "",
+    model: "",
+    variant: "",
     year: "",
     fuel: "",
     transmission: "",
@@ -19,15 +22,30 @@ export default function CarsInfo({ carDataInfo }) {
   });
 
   const handleInputChange = (field, value) => {
-    if (field === "driven") {
-      // Limit to 6 characters for KM driven
-      if (value.length > 6) return;
+    if (field === "driven" && value.length > 6) return;
+    if (field === "year" && value.length > 4) return;
+
+    if (field === "brand") {
+      setBrandInput(value); // 🔹 keep raw text exactly as typed
+
+      const [brand = "", model = "", variant = ""] = value
+        .split("/")
+        .slice(0, 3)
+        .map((item) => item.trim());
+
+      setCarData((prev) => ({
+        ...prev,
+        brand,
+        model,
+        variant,
+      }));
+      return;
     }
-    if (field === "year") {
-      // Limit to 4 characters for year
-      if (value.length > 4) return;
-    }
-    setCarData({ ...carData, [field]: value });
+
+    setCarData((prev) => ({
+      ...prev,
+      [field]: value,
+    }));
   };
 
   useEffect(() => {
@@ -58,7 +76,7 @@ export default function CarsInfo({ carDataInfo }) {
         <TextInput
           label="Brand/Model/Variant *"
           mode="flat" // use "outlined" if you prefer a boxed look
-          value={carData.brand}
+          value={brandInput}
           onChangeText={(text) => handleInputChange("brand", text)}
           numberOfLines={1}
           textColor="#ffffff"

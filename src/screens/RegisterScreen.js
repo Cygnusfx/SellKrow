@@ -6,8 +6,9 @@ import {
   TextInput,
   StatusBar,
   Alert,
+  Modal,
 } from "react-native";
-import React, { useState } from "react";
+import React, { Activity, useState } from "react";
 import AppText from "../components/AppText";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Eye, EyeClosed, EyeOff, MoveLeft } from "lucide-react-native";
@@ -15,6 +16,7 @@ import { useNavigation } from "@react-navigation/native";
 import { supabase } from "../context/Supabase";
 import { useAuth } from "../context/AuthContext";
 import { API_URL_DEVICE } from "@env";
+import { ActivityIndicator } from "react-native-paper";
 
 export default function RegisterScreen() {
   const { login } = useAuth();
@@ -22,6 +24,7 @@ export default function RegisterScreen() {
   const { width, height } = Dimensions.get("window");
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [visible, setVisible] = useState(false);
   const [formData, setFormData] = useState({
     name: null,
     username: null,
@@ -83,6 +86,20 @@ export default function RegisterScreen() {
     <>
       <StatusBar barStyle="light-content" translucent={true} />
       <SafeAreaView edges={["top"]} className="flex-1 bg-background">
+        {loading && (
+          <Modal
+            animationType="slide"
+            transparent={true}
+            visible={loading}
+            onRequestClose={() => {
+              setVisible(false);
+            }}
+          >
+            <View className="flex-1 items-center justify-center bg-[#00000094]">
+              {loading && <ActivityIndicator size="small" color="#ffffff" />}
+            </View>
+          </Modal>
+        )}
         <View className="flex flex-col px-4 py-4">
           <TouchableOpacity
             onPress={() => {
@@ -169,19 +186,34 @@ export default function RegisterScreen() {
               }}
               className="bg-listBut w-full py-5 rounded-full items-center justify-center"
             >
-              <AppText
-                style={{ fontFamily: "PoppinsMedium" }}
-                className="text-white text-lg"
-              >
-                Let's Go
-              </AppText>
+              {loading ? (
+                <ActivityIndicator size="small" color="#ffffff" />
+              ) : (
+                <AppText
+                  style={{ fontFamily: "PoppinsMedium" }}
+                  className="text-white text-lg"
+                >
+                  Let's Go
+                </AppText>
+              )}
             </TouchableOpacity>
-            <AppText
-              style={{ fontFamily: "PoppinsMedium" }}
-              className="text-location text-sm font-regular self-center"
-            >
-              By registering, you agree to our Terms & Conditions.
-            </AppText>
+            <View className="flex flex-row justify-center items-center gap-1">
+              <AppText className="text-location text-sm font-regular">
+                By registering, you agree to our
+              </AppText>
+              <TouchableOpacity
+                onPress={() => {
+                  navigation.navigate("TermsAndConditions");
+                }}
+              >
+                <AppText
+                  style={{ fontFamily: "PoppinsSemiBold" }}
+                  className="text-white text-sm font-medium"
+                >
+                  Terms & Conditions
+                </AppText>
+              </TouchableOpacity>
+            </View>
           </View>
         </View>
       </SafeAreaView>

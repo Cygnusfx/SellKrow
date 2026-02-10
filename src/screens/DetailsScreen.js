@@ -40,11 +40,16 @@ export default function DetailsScreen({ route }) {
 
   const completeData = {
     ...data,
-    adData: { ...adData, category: context, subcategory: itemData.title },
+    adData: {
+      ...adData,
+      details: { ...data },
+      category: context,
+      subcategory: itemData.title,
+    },
     // subcategory: itemData.title,
     // category: context,
   };
-  console.log("Complete Data:", completeData);
+  // console.log("Complete Data:", completeData);
   const isValid = Object.values(completeData).every((value) => value !== "");
   const handleSubmit = () => {
     console.log("Complete Data Submitted:", completeData);

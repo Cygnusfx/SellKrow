@@ -20,9 +20,9 @@ export default function ChatCards({
 }) {
   const navigation = useNavigation();
   const { user } = useAuth();
-  console.log("Conversation in ChatCards:", conversation);
+  // console.log("Conversation in ChatCards:", conversation);
   const receiver = conversation?.participants?.find((p) => p.id !== user?.id);
-  console.log("Receiver in ChatCards:", receiver);
+  // console.log("Receiver in ChatCards:", receiver);
   return (
     <Pressable
       onPress={() => {

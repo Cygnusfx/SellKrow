@@ -1,13 +1,19 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
 import { supabase } from "./Supabase";
+import * as SecureStore from "expo-secure-store";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { API_URL_DEVICE } from "@env";
+import { ToastAndroid } from "react-native";
 
 const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
-  const [user, setUser] = useState(null);
+  const [user, setUser] = useState(undefined); // 👈 MUST
   const [loading, setLoading] = useState(true);
+  const [loginLoading, setLoginLoading] = useState(false);
+  const [logOutLoading, setLogOutLoading] = useState(false);
+
+  // const hasSession = user !== undefined;
 
   useEffect(() => {
     const loadSession = async () => {
@@ -47,11 +53,17 @@ export const AuthProvider = ({ children }) => {
           };
 
           setUser(mergedUser);
-          await AsyncStorage.setItem("user", JSON.stringify(mergedUser));
-        } else {
-          const storedUser = await AsyncStorage.getItem("user");
-          if (storedUser) setUser(JSON.parse(storedUser));
+          // await AsyncStorage.setItem("user", JSON.stringify(mergedUser));
+          await SecureStore.setItemAsync("user", JSON.stringify(mergedUser));
         }
+        // else {
+        //   const storedUser = await SecureStore.getItemAsync("user");
+        //   if (storedUser) {
+        //     setUser(JSON.parse(storedUser));
+        //   }
+        //   // const storedUser = await AsyncStorage.getItem("user");
+        //   // if (storedUser) setUser(JSON.parse(storedUser));
+        // }
       } catch (err) {
         console.log("Error restoring session:", err);
       } finally {
@@ -94,12 +106,14 @@ export const AuthProvider = ({ children }) => {
           };
 
           setUser(mergedUser);
-          await AsyncStorage.setItem("user", JSON.stringify(mergedUser));
+          // await AsyncStorage.setItem("user", JSON.stringify(mergedUser));
+          await SecureStore.setItemAsync("user", JSON.stringify(mergedUser));
         } else {
           setUser(null);
-          await AsyncStorage.removeItem("user");
+          // await AsyncStorage.removeItem("user");
+          await SecureStore.deleteItemAsync("user");
         }
-      }
+      },
     );
 
     return () => listener.subscription.unsubscribe();
@@ -143,7 +157,8 @@ export const AuthProvider = ({ children }) => {
       };
 
       setUser(mergedUser);
-      await AsyncStorage.setItem("user", JSON.stringify(mergedUser));
+      // await AsyncStorage.setItem("user", JSON.stringify(mergedUser));
+      await SecureStore.setItemAsync("user", JSON.stringify(mergedUser));
     } catch (err) {
       console.log("Error refreshing user:", err);
     }
@@ -151,11 +166,32 @@ export const AuthProvider = ({ children }) => {
 
   const login = async (email, password) => {
     try {
+      setLoginLoading(true);
+
+      const is_deleted_response = await fetch(
+        `${API_URL_DEVICE}/api/login/loginUser`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            // authorization: `Bearer ${data.session?.access_token}`,
+          },
+          body: JSON.stringify({
+            email,
+            password,
+          }),
+        },
+      );
+
+      const is_deleted_json = await is_deleted_response.json();
+      if (is_deleted_json?.deleted) {
+        ToastAndroid.show("This account has been deleted.", ToastAndroid.SHORT);
+        return;
+      }
       const { data, error } = await supabase.auth.signInWithPassword({
         email,
         password,
       });
-      console.log("Login data:", data);
       if (error) throw error;
       let access_token = data.session?.access_token;
       const safeUser = {
@@ -187,29 +223,46 @@ export const AuthProvider = ({ children }) => {
       };
 
       setUser(user);
-      await AsyncStorage.setItem("user", JSON.stringify(user));
+      // await AsyncStorage.setItem("user", JSON.stringify(user));
+      await SecureStore.setItemAsync("user", JSON.stringify(user));
       return user;
     } catch (err) {
       console.error("Login failed:", err.message);
       throw err;
+    } finally {
+      setLoginLoading(false);
     }
   };
 
   // Logout using Supabase Auth
   const logout = async () => {
     try {
+      setLogOutLoading(true);
       const { error } = await supabase.auth.signOut();
       if (error) throw error;
     } catch (err) {
       console.error("Logout failed:", err.message);
     } finally {
       setUser(null);
-      await AsyncStorage.removeItem("user");
+      // await AsyncStorage.removeItem("user");
+      await SecureStore.deleteItemAsync("user");
+      setLogOutLoading(false);
     }
   };
 
   return (
-    <AuthContext.Provider value={{ user, login, logout, loading, refreshUser }}>
+    <AuthContext.Provider
+      value={{
+        user,
+        login,
+        logout,
+        // hasSession,
+        loading,
+        refreshUser,
+        loginLoading,
+        logOutLoading,
+      }}
+    >
       {children}
     </AuthContext.Provider>
   );

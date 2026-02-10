@@ -1,4 +1,10 @@
-import { View, Text, TouchableHighlight, TouchableOpacity, Dimensions } from "react-native";
+import {
+  View,
+  Text,
+  TouchableHighlight,
+  TouchableOpacity,
+  Dimensions,
+} from "react-native";
 import AppText from "../components/AppText";
 import React from "react";
 import { SafeAreaView } from "react-native-safe-area-context";

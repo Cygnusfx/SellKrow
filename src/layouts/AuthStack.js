@@ -4,6 +4,7 @@ import { createStackNavigator } from "@react-navigation/stack";
 import GetStartedScreen from "../screens/GetStartedScreen";
 import RegisterScreen from "../screens/RegisterScreen";
 import LoginScreen from "../screens/LoginScreen";
+import TermsAndConditionsScreen from "../screens/TermsAndConditionsScreen";
 
 export default function AuthStack() {
   const Stack = createStackNavigator();
@@ -14,9 +15,13 @@ export default function AuthStack() {
         animation: "slide_from_right",
       }}
     >
-      <Stack.Screen name="GetStartedScreen" component={GetStartedScreen} />
+      {/* <Stack.Screen name="GetStartedScreen" component={GetStartedScreen} /> */}
       <Stack.Screen name="RegisterScreen" component={RegisterScreen} />
       <Stack.Screen name="LoginScreen" component={LoginScreen} />
+      <Stack.Screen
+        name="TermsAndConditions"
+        component={TermsAndConditionsScreen}
+      />
     </Stack.Navigator>
   );
 }

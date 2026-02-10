@@ -55,7 +55,7 @@ export default function GetStartedScreen() {
           </AppText>
           <TouchableOpacity
             onPress={() => {
-              navigation.navigate("RegisterScreen");
+              navigation.navigate("Auth", { screen: "RegisterScreen" });
             }}
             className="bg-listBut w-full py-5 rounded-full items-center justify-center"
           >
@@ -69,7 +69,7 @@ export default function GetStartedScreen() {
             </AppText>
             <TouchableOpacity
               onPress={() => {
-                navigation.navigate("LoginScreen");
+                navigation.navigate("Auth", { screen: "LoginScreen" });
               }}
             >
               <AppText

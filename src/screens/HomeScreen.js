@@ -24,7 +24,8 @@ export default function HomeScreen() {
   const { width, height } = Dimensions.get("window");
   const navigation = useNavigation();
   const { user, logout } = useAuth();
-  const { expoPushToken, notification, sendLocalNotification } = useNotificationsContext();
+  const { expoPushToken, notification, sendLocalNotification } =
+    useNotificationsContext();
   const [listings, setListings] = useState([]);
   const [isRefreshing, setIsRefreshing] = useState(false);
   const tabData = [
@@ -56,7 +57,7 @@ export default function HomeScreen() {
           headers: {
             "Content-Type": "application/json",
           },
-        }
+        },
       );
       const data = await response.json();
       setListings(data.listings);
@@ -123,7 +124,7 @@ export default function HomeScreen() {
                 </View>
               </TouchableHighlight>
               <View className="flex flex-row gap-2">
-                <TouchableHighlight
+                {/* <TouchableHighlight
                   // onPress={() =>
                   //   sendLocalNotification({
                   //     title: "Listing Uploaded!",
@@ -139,7 +140,7 @@ export default function HomeScreen() {
                   >
                     <Bell size={22} color="white" strokeWidth={2} />
                   </View>
-                </TouchableHighlight>
+                </TouchableHighlight> */}
                 <TouchableHighlight
                   onPress={() => {
                     navigation.navigate("ChatScreen");

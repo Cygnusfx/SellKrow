@@ -6,6 +6,8 @@ import {
   TextInput,
   StatusBar,
   Alert,
+  ActivityIndicator,
+  Modal,
 } from "react-native";
 import React, { useState } from "react";
 import AppText from "../components/AppText";
@@ -16,9 +18,10 @@ import { useAuth } from "../context/AuthContext";
 
 export default function LoginScreen() {
   const navigation = useNavigation();
-  const { login } = useAuth();
+  const { login, loginLoading } = useAuth();
   const { width, height } = Dimensions.get("window");
   const [showPassword, setShowPassword] = useState(false);
+  const [visible, setVisible] = useState(false);
   const [formData, setFormData] = useState({
     authorName: null,
     username: null,
@@ -36,7 +39,6 @@ export default function LoginScreen() {
   const handleLogin = async () => {
     try {
       await login(formData.email, formData.password); // context handles everything
-      Alert.alert("Success", "Logged in successfully!");
     } catch (err) {
       console.error(err);
       Alert.alert("Login Failed", err.message || "Something went wrong!");
@@ -48,6 +50,22 @@ export default function LoginScreen() {
     <>
       <StatusBar barStyle="light-content" translucent={true} />
       <SafeAreaView edges={["top"]} className="flex-1 bg-background">
+        {loginLoading && (
+          <Modal
+            animationType="slide"
+            transparent={true}
+            visible={loginLoading}
+            onRequestClose={() => {
+              setVisible(false);
+            }}
+          >
+            <View className="flex-1 items-center justify-center bg-[#00000094]">
+              {loginLoading && (
+                <ActivityIndicator size="small" color="#ffffff" />
+              )}
+            </View>
+          </Modal>
+        )}
         <View className="flex flex-col px-4 py-4">
           <TouchableOpacity
             onPress={() => {
@@ -60,12 +78,16 @@ export default function LoginScreen() {
               className="flex flex-row items-center justify-center py-2 gap-3 rounded-full bg-card2 "
             >
               <MoveLeft size={40} color="white" strokeWidth={1.5} />
-              <AppText className="text-white text-2xl font-medium">Back</AppText>
+              <AppText className="text-white text-2xl font-medium">
+                Back
+              </AppText>
             </View>
           </TouchableOpacity>
         </View>
         <View className="flex flex-col px-4 py-4 z-30 gap-3 flex-1">
-          <AppText className="text-white text-5xl font-medium">Welcome Back!</AppText>
+          <AppText className="text-white text-5xl font-medium">
+            Welcome Back!
+          </AppText>
 
           <AppText className="text-location text-xl mb-4 leading-6">
             You've been missed! Log in to continue exploring great deals and
@@ -121,11 +143,35 @@ export default function LoginScreen() {
               onPress={() => handleLogin()}
               className="bg-listBut w-full py-5 rounded-full items-center justify-center"
             >
-              <AppText className="text-white text-lg font-medium">Log In</AppText>
+              {loginLoading ? (
+                <ActivityIndicator size="small" color="#ffffff" />
+              ) : (
+                <AppText
+                  style={{ fontFamily: "PoppinsMedium" }}
+                  className="text-white text-lg"
+                >
+                  Let's Go
+                </AppText>
+              )}
             </TouchableOpacity>
-            <AppText className="text-location text-sm font-regular self-center">
-              By logging in, you agree to our Terms & Conditions.
-            </AppText>
+
+            <View className="flex flex-row justify-center items-center gap-1">
+              <AppText className="text-location text-sm font-regular">
+                By logging in, you agree to our
+              </AppText>
+              <TouchableOpacity
+                onPress={() => {
+                  navigation.navigate("TermsAndConditions");
+                }}
+              >
+                <AppText
+                  style={{ fontFamily: "PoppinsSemiBold" }}
+                  className="text-white text-sm font-medium"
+                >
+                  Terms & Conditions
+                </AppText>
+              </TouchableOpacity>
+            </View>
           </View>
         </View>
       </SafeAreaView>

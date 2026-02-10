@@ -80,7 +80,7 @@ export default function ModalDeleteConvo({
     >
       <View className="flex-1 justify-center">
         <View
-          style={{ width: width, gap: 24 }}
+          style={{ width: width, gap: 24, paddingBottom: 44 }}
           className="absolute bottom-0 flex flex-col bg-black rounded-t-3xl px-4 py-6"
         >
           <View className="flex flex-col items-center gap-3">

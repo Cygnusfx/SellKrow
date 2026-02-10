@@ -23,13 +23,11 @@ export default function SelectLocationScreen({ route }) {
   const [location, setLocation] = useState(null);
   const [address, setAddress] = useState(null);
   const [loading, setLoading] = useState(false);
-  const [isValid, setIsValid] = useState(true);
+  const [isValid, setIsValid] = useState(false);
 
   const UpdatedAddress = `${address?.district ? address?.district + ", " : ""}${address?.street ? address?.street + ", " : ""}${address?.city ? address?.city + ", " : ""}${address?.region ? address?.region + ", " : ""}${address?.postalCode ? address?.postalCode + ", " : ""}${address?.country ? address?.country : ""}`;
   const locationString = `${address?.district ? address?.district + ", " : ""}${address?.street ? address?.street + ", " : ""}${address?.region ? address?.region : ""}`;
-  console.log("Updated Address:", user);
-  console.log("Current Location:", location);
-  
+
   const completeData = {
     ...itemData,
     location: location || {
@@ -57,7 +55,7 @@ export default function SelectLocationScreen({ route }) {
     } catch (error) {
       ToastAndroid.show(
         `Failed to change location: ${error.message}`,
-        ToastAndroid.SHORT
+        ToastAndroid.SHORT,
       );
     } finally {
       const {
@@ -93,6 +91,7 @@ export default function SelectLocationScreen({ route }) {
         const place = addresses[0];
         setAddress(place);
         console.log(place);
+        setIsValid(true);
       }
       setLocation({ latitude, longitude });
       // setIsValid(true);
@@ -102,6 +101,9 @@ export default function SelectLocationScreen({ route }) {
       setLoading(false);
     }
   };
+
+  console.log("Address:", address);
+  console.log("Location:", location);
 
   return (
     <SafeAreaView edges={["top", "bottom"]} className="flex-1 bg-background">

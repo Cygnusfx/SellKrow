@@ -170,7 +170,7 @@ export default function ProfileEditScreen() {
     }
     if (field === "description") {
       // Simple validation: description must be at least 3 characters
-      value = value.replace(/\s+/g, ""); // Remove spaces
+      // value = value.replace(/\s+/g, ""); // Remove spaces
       setIsValid(value.length >= 3);
     }
     setFormData((prev) => ({
