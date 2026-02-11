@@ -19,7 +19,7 @@ export default function SideCategoryScreen({ route }) {
   const navigation = useNavigation();
   const { width, height } = Dimensions.get("window");
   const [selectedIndexForInside, setSelectedIndexForInside] = React.useState(
-    OutsideIndex == 7 ? 0 : OutsideIndex
+    OutsideIndex == 7 ? 0 : OutsideIndex,
   );
   const tabData = [
     {
@@ -509,11 +509,11 @@ export default function SideCategoryScreen({ route }) {
               numColumns={3}
               contentContainerStyle={{
                 gap: 7,
-                paddingHorizontal: 26,
+                paddingHorizontal: 10,
                 paddingTop: 20,
               }}
               columnWrapperStyle={{
-                gap: 14,
+                gap: 7,
               }}
               data={selectedCategory.subcategory} // array of items
               renderItem={({ item }) => (
@@ -534,7 +534,7 @@ export default function SideCategoryScreen({ route }) {
                   <View className="flex flex-row justify-between items-center py-3">
                     <View className="flex flex-col items-center gap-4">
                       <View
-                        style={{ width: 70, height: 70 }}
+                        style={{ width: 60, height: 60 }}
                         className="rounded-full bg-card items-center justify-center"
                       >
                         {item.title === "View All" ? (

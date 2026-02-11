@@ -5,6 +5,8 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { API_URL_DEVICE } from "@env";
 import { ToastAndroid } from "react-native";
 
+const USER_KEY = "user";
+const TOKEN_KEY = "access_token";
 const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
@@ -31,7 +33,7 @@ export const AuthProvider = ({ children }) => {
           };
 
           // 🔥 fetch backend user
-          const response = await fetch(`${API_URL_DEVICE}/api/users/getUser`, {
+          const response = await fetch(`${API_URL_DEVICE}/api/user/getUser`, {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
@@ -43,7 +45,6 @@ export const AuthProvider = ({ children }) => {
           });
 
           const backend_json = await response.json();
-
           const mergedUser = {
             ...backend_json.user,
             userData: {
@@ -53,11 +54,23 @@ export const AuthProvider = ({ children }) => {
           };
 
           setUser(mergedUser);
-          // await AsyncStorage.setItem("user", JSON.stringify(mergedUser));
-          await SecureStore.setItemAsync("user", JSON.stringify(mergedUser));
+          await AsyncStorage.setItem(USER_KEY, JSON.stringify(mergedUser));
+          // await SecureStore.setItemAsync(
+          //   TOKEN_KEY,
+          //   safeUser.session.access_token,
+          // );
+        } else {
+          const storedUser = await AsyncStorage.getItem(USER_KEY);
+          // const storedToken = await SecureStore.getItemAsync(TOKEN_KEY);
+
+          if (storedUser) {
+            const parsedUser = JSON.parse(storedUser);
+
+            setUser(parsedUser);
+          }
         }
         // else {
-        //   const storedUser = await SecureStore.getItemAsync("user");
+        //   const storedUser = await SecureStore.getItemAsync(USER_KEY);
         //   if (storedUser) {
         //     setUser(JSON.parse(storedUser));
         //   }
@@ -106,12 +119,15 @@ export const AuthProvider = ({ children }) => {
           };
 
           setUser(mergedUser);
-          // await AsyncStorage.setItem("user", JSON.stringify(mergedUser));
-          await SecureStore.setItemAsync("user", JSON.stringify(mergedUser));
+          await AsyncStorage.setItem(USER_KEY, JSON.stringify(mergedUser));
+          // await SecureStore.setItemAsync(
+          //   TOKEN_KEY,
+          //   safeUser.session.access_token,
+          // );
         } else {
           setUser(null);
-          // await AsyncStorage.removeItem("user");
-          await SecureStore.deleteItemAsync("user");
+          await AsyncStorage.removeItem(USER_KEY);
+          // await SecureStore.deleteItemAsync(TOKEN_KEY);
         }
       },
     );
@@ -157,10 +173,10 @@ export const AuthProvider = ({ children }) => {
       };
 
       setUser(mergedUser);
-      // await AsyncStorage.setItem("user", JSON.stringify(mergedUser));
-      await SecureStore.setItemAsync("user", JSON.stringify(mergedUser));
+      await AsyncStorage.setItem(USER_KEY, JSON.stringify(mergedUser));
+      // await SecureStore.setItemAsync(TOKEN_KEY, session.access_token);
     } catch (err) {
-      //console.log("Error refreshing user:", err);
+      console.error("Error refreshing user:", err);
     }
   };
 
@@ -225,8 +241,8 @@ export const AuthProvider = ({ children }) => {
       };
 
       setUser(user);
-      // await AsyncStorage.setItem("user", JSON.stringify(user));
-      await SecureStore.setItemAsync("user", JSON.stringify(user));
+      await AsyncStorage.setItem(USER_KEY, JSON.stringify(user));
+      // await SecureStore.setItemAsync(TOKEN_KEY, safeUser.session.access_token);
       return user;
     } catch (err) {
       console.error("Login failed:", err.message);
@@ -246,8 +262,8 @@ export const AuthProvider = ({ children }) => {
       console.error("Logout failed:", err.message);
     } finally {
       setUser(null);
-      // await AsyncStorage.removeItem("user");
-      await SecureStore.deleteItemAsync("user");
+      await AsyncStorage.removeItem(USER_KEY);
+      // await SecureStore.deleteItemAsync(TOKEN_KEY);
       setLogOutLoading(false);
     }
   };

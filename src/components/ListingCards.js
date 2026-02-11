@@ -119,15 +119,15 @@ export default function ListingCards({
           </View>
           {context === "listing" ? (
             <View className="flex flex-row items-center gap-3">
-              <View className="flex flex-row items-center gap-1">
+              {/* <View className="flex flex-row items-center gap-1">
                 <Eye size={14} color="white" strokeWidth={1.5} />
                 <AppText className="text-white text-md mt-1">
                   : {item?.views?.length}
                 </AppText>
-              </View>
-              <View
+              </View> */}
+              {/* <View
                 style={{ height: 14, width: 2, backgroundColor: "#808080" }}
-              ></View>
+              ></View> */}
               <View className="flex flex-row items-center gap-1">
                 <Heart size={14} color="white" strokeWidth={1.5} />
                 <AppText className="text-white text-md mt-1">

@@ -31,7 +31,7 @@ export default function ProfileScreen() {
   const { user, refreshUser } = useAuth();
   const [isRefreshing, setIsRefreshing] = useState(false);
   const { width, height } = Dimensions.get("window");
-  console.log("User in ProfileScreen:", user);
+  // console.log("User in ProfileScreen:", user);
 
   const handleRefresh = async () => {
     setIsRefreshing(true);
