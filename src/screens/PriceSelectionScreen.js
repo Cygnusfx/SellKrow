@@ -21,7 +21,7 @@ export default function PriceSelectionScreen({ route }) {
     ...itemData,
     price: text,
   };
-  console.log("Item Data in Price Selection Screen:", itemData);
+  //console.log("Item Data in Price Selection Screen:", itemData);
   return (
     <SafeAreaView edges={["top", "bottom"]} className="flex-1 bg-background">
       <View className="flex-1 flex-col px-4 py-4 gap-4 ">

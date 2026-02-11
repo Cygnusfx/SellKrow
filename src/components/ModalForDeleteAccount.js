@@ -31,7 +31,7 @@ export default function ModalForDeleteAccount({ visible, setVisible }) {
         method: "DELETE",
         headers: {
           "Content-Type": "application/json",
-          // authorization: `Bearer ${user?.userData?.access_token}`,
+          Authorization: `Bearer ${user?.userData?.access_token}`,
         },
         body: JSON.stringify({ userId: user?.id }),
       });
@@ -56,7 +56,7 @@ export default function ModalForDeleteAccount({ visible, setVisible }) {
     >
       <View className="flex-1 justify-center">
         <View
-          style={{ width: width, gap: 24, paddingBottom: 44}}
+          style={{ width: width, gap: 24, paddingBottom: 44 }}
           className="absolute bottom-0 flex flex-col bg-black rounded-t-3xl px-4 py-6"
         >
           <View className="flex flex-col items-center gap-3">

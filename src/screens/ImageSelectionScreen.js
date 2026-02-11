@@ -22,12 +22,21 @@ export default function ImageSelectionScreen({ route }) {
   const [isValid, setIsValid] = React.useState(false); // Assume validation is done elsewhere
   const [image, setImage] = useState([]);
   const handleSubmit = () => {
-    console.log("Proceeding to Image Selection with Data:", itemData);
+    //console.log("Proceeding to Image Selection with Data:", itemData);
   };
-  console.log("Item Data in Image Selection Screen:", itemData);
+  //console.log("Item Data in Image Selection Screen:", itemData);
 
   const newWidth = width * 0.93;
   const newHeight = (newWidth * 3) / 4;
+
+  const withId = (assets) =>
+    assets.map((asset) => ({
+      ...asset,
+      id:
+        typeof crypto !== "undefined" && crypto.randomUUID
+          ? crypto.randomUUID()
+          : `${Date.now()}-${Math.random().toString(36).slice(2)}`,
+    }));
 
   const pickImage = async () => {
     const permissionResult =
@@ -36,7 +45,7 @@ export default function ImageSelectionScreen({ route }) {
     if (!permissionResult.granted) {
       Alert.alert(
         "Permission required",
-        "Permission to access the media library is required."
+        "Permission to access the media library is required.",
       );
       return;
     }
@@ -50,21 +59,32 @@ export default function ImageSelectionScreen({ route }) {
       allowsMultipleSelection: true,
     });
 
-    console.log(result.assets);
+    // console.log("Image Picker Result:", result.assets);
+    if (!result.canceled && result.assets?.length > 0) {
+      const assetsWithId = withId(result.assets);
 
-    if (!result.canceled) {
-      // APPEND new images
-      setImage((prev) => [...prev, ...result.assets]);
-      setIsValid(!image || image.length === 0); // Example validation: at least one image selected
+      setImage((prev) => {
+        const updated = [...prev, ...assetsWithId];
+        setIsValid(updated.length === 0);
+        return updated;
+      });
     }
   };
 
+  // console.log("Current Images:", image);
   const removeImage = (indexToRemove) => {
-    setImage((prev) => prev.filter((_, index) => index !== indexToRemove));
-    setIsValid((image.length - 1) > 0); // Update validation
+    setImage((prev) => {
+      const updated = prev.filter((_, index) => index !== indexToRemove);
+      setIsValid(updated.length === 0); // or `updated.length > 0` based on logic
+      return updated;
+    });
   };
+  // const removeImage = (indexToRemove) => {
+  //   setImage((prev) => prev.filter((_, index) => index !== indexToRemove));
+  //   setIsValid(image.length - 1 > 0); // Update validation
+  // };
 
-  console.log("Selected Image URI:", image);
+  //console.log("Selected Image URI:", image);
   return (
     <SafeAreaView edges={["top", "bottom"]} className="flex-1 bg-background">
       <View className="flex-1 flex-col px-4 py-4 gap-4 ">
@@ -130,7 +150,7 @@ export default function ImageSelectionScreen({ route }) {
           <Plus size={40} color="white" strokeWidth={1.5} />
         </TouchableOpacity>
         <TouchableHighlight
-          disabled={!isValid}
+          disabled={image.length === 0}
           onPress={() => {
             const nextData = {
               ...itemData,
@@ -141,7 +161,7 @@ export default function ImageSelectionScreen({ route }) {
             });
             handleSubmit();
           }}
-          className={`rounded-full p-4 ${isValid ? "bg-listBut" : "bg-gray-500"} items-center justify-center absolute bottom-4 left-6 right-6`}
+          className={`rounded-full p-4 ${image.length > 0 ? "bg-listBut" : "bg-gray-500"} items-center justify-center absolute bottom-4 left-6 right-6`}
         >
           <AppText className="text-white text-lg font-medium">Next</AppText>
         </TouchableHighlight>

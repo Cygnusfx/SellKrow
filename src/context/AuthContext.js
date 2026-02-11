@@ -88,7 +88,7 @@ export const AuthProvider = ({ children }) => {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
-              // authorization: `Bearer ${session.access_token}`, // ✅ FIXED
+              authorization: `Bearer ${session.access_token}`, // ✅ FIXED
             },
             body: JSON.stringify({
               email: session.user.email,
@@ -141,7 +141,7 @@ export const AuthProvider = ({ children }) => {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          // authorization: `Bearer ${session.access_token}`,
+          authorization: `Bearer ${session.access_token}`,
         },
         body: JSON.stringify({ email: session.user.email }),
       });
@@ -160,13 +160,15 @@ export const AuthProvider = ({ children }) => {
       // await AsyncStorage.setItem("user", JSON.stringify(mergedUser));
       await SecureStore.setItemAsync("user", JSON.stringify(mergedUser));
     } catch (err) {
-      console.log("Error refreshing user:", err);
+      //console.log("Error refreshing user:", err);
     }
   };
 
   const login = async (email, password) => {
     try {
       setLoginLoading(true);
+
+      // const { data } = await supabase.auth.getSession();
 
       const is_deleted_response = await fetch(
         `${API_URL_DEVICE}/api/login/loginUser`,
@@ -205,7 +207,7 @@ export const AuthProvider = ({ children }) => {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          // authorization: `Bearer ${data.session?.access_token}`,
+          authorization: `Bearer ${data.session?.access_token}`,
         },
         body: JSON.stringify({
           email,

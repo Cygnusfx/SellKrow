@@ -272,6 +272,7 @@ export default function LocationScreen() {
           method: "GET",
           headers: {
             "Content-Type": "application/json",
+            Authorization: `Bearer ${user?.userData?.access_token}`,
           },
         },
       );
@@ -579,56 +580,6 @@ export default function LocationScreen() {
           />
         </ShapeSource>
 
-        {/* {clusters.map((cluster, index) => {
-          const clat = Number(cluster.latitude);
-          const clng = Number(cluster.longitude);
-          const isCluster = cluster.listings.length > 1;
-          if (isCluster) {
-            return (
-              <PointAnnotation
-                key={`marker-${index}`}
-                id={`marker-${index}-${clat}-${clng}`}
-                coordinate={[clng, clat]}
-                onSelected={() => {
-                  if (isVisibleExpanded) return;
-                  setSelectedCluster(cluster?.listings);
-                  setIsVisibleExpanded(true);
-                }}
-              >
-                <View style={styles.cluster}>
-                  <Text style={styles.clusterText}>
-                    {cluster?.listings?.length}
-                  </Text>
-                </View>
-              </PointAnnotation>
-            );
-          }
-          const listing = cluster?.listings[0];
-
-          if (!Number.isFinite(clat) || !Number.isFinite(clng)) return null;
-
-          return (
-            <PointAnnotation
-              key={`marker-${index}`}
-              id={`marker-${index}-${clat}-${clng}`}
-              coordinate={[clng, clat]}
-              onSelected={() => {
-                if (visible) return;
-                console.log("Selected listing:", listing);
-                setSelectedListing(listing);
-                setVisible(true);
-              }}
-            >
-              <View style={styles.markerContainer}>
-                <Image
-                  source={getMarkerIcon(listing?.adData?.category)}
-                  style={styles.markerIcon}
-                  resizeMode="contain"
-                />
-              </View>
-            </PointAnnotation>
-          );
-        })} */}
       </MapView>
     </SafeAreaView>
   );

@@ -36,7 +36,7 @@ export default function ModalDeleteConvo({
         method: "DELETE",
         headers: {
           "Content-Type": "application/json",
-          // Authorization: `Bearer ${user.token}`,
+          Authorization: `Bearer ${user?.userData?.access_token}`,
         },
         body: JSON.stringify({ conversationId: selectedItem }),
       });
@@ -44,12 +44,12 @@ export default function ModalDeleteConvo({
       if (response.ok) {
         ToastAndroid.show(
           "Conversation deleted successfully",
-          ToastAndroid.SHORT
+          ToastAndroid.SHORT,
         );
       } else {
         ToastAndroid.show(
           data.message || "Error deleting conversation",
-          ToastAndroid.SHORT
+          ToastAndroid.SHORT,
         );
       }
     } catch (error) {

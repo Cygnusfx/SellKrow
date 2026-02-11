@@ -37,7 +37,7 @@ export default function useNotifications() {
     // Listener: user taps on a notification
     responseListener.current =
       Notifications.addNotificationResponseReceivedListener((response) => {
-        console.log("User interacted with a notification:", response);
+        //console.log("User interacted with a notification:", response);
       });
 
     return () => {
@@ -62,7 +62,7 @@ export default function useNotifications() {
         trigger: null, // immediate
       });
     } catch (err) {
-      console.log("Local notification error:", err);
+      //console.log("Local notification error:", err);
     }
   };
 
@@ -95,9 +95,9 @@ export default function useNotifications() {
     try {
       const tokenResponse = await Notifications.getExpoPushTokenAsync();
       token = tokenResponse.data;
-      console.log("Expo Push Token:", token);
+      //console.log("Expo Push Token:", token);
     } catch (err) {
-      console.log("Push token error:", err);
+      //console.log("Push token error:", err);
     }
 
     // Android setup

@@ -40,13 +40,13 @@ export const useSocket = () => {
       transports: ["websocket"], // RN needs websocket only
     });
     socket?.on("convo_created", (data) => {
-      console.log("Conversation created:", data);
+      // console.log("Conversation created:", data);
       conversation = data;
       setConversationId(data.conversation.id);
       // fetchMessages();
     });
     socket?.on("message_sent", (data) => {
-      console.log("Message sent ack", data);
+      // console.log("Message sent ack", data);
       const msg = {
         text: data.message.text,
         senderId: data.message.senderId,
@@ -57,7 +57,7 @@ export const useSocket = () => {
       setMessages((prev) => [...prev, msg]);
     });
     socket?.on("dm_notification", (data) => {
-      console.log("New DM received:", data);
+      // console.log("New DM received:", data);
       const msg = {
         text: data.messagePreview,
         senderId: data.from,
@@ -83,7 +83,7 @@ export const useSocket = () => {
   const disconnectSocket = () => {
     if (socket) {
       socket.disconnect();
-      console.log("Socket disconnected");
+      // console.log("Socket disconnected");
     }
   };
 
@@ -100,8 +100,9 @@ export const useSocket = () => {
           method: "GET",
           headers: {
             "Content-Type": "application/json",
+            Authorization: `Bearer ${user?.userData?.access_token}`,
           },
-        }
+        },
       );
       const data = await response.json();
       setMessages(data[0].messages);

@@ -49,7 +49,7 @@ export const pickImage = async (
     allowsMultipleSelection: false,
   });
 
-  console.log(result.assets);
+  //console.log(result.assets);
 
   if (!result.canceled) {
     setImage(result.assets[0]);
@@ -85,11 +85,11 @@ const uploadImage = async (user, image, setUploadedUrl, refreshUser) => {
       if (deleteError) {
         console.error("Delete error:", deleteError);
       } else {
-        console.log("✅ Old avatar(s) deleted:", filesToDelete);
+        //console.log("✅ Old avatar(s) deleted:", filesToDelete);
       }
     }
 
-    console.log("Uploading:", filePath);
+    //console.log("Uploading:", filePath);
 
     const base64 = await FileSystem.readAsStringAsync(image.uri, {
       encoding: FileSystem.EncodingType.Base64,
@@ -119,6 +119,7 @@ const uploadImage = async (user, image, setUploadedUrl, refreshUser) => {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
+        Authorization: `Bearer ${user?.userData?.access_token}`,
       },
       body: JSON.stringify({
         avatarUrl: data.publicUrl,
@@ -155,7 +156,7 @@ export default function ProfileEditScreen() {
     username: null,
     description: null,
   });
-  console.log("uploadedUrl:", uploadedUrl);
+  //console.log("uploadedUrl:", uploadedUrl);
 
   const handleChange = (field, value) => {
     if (field === "username") {
@@ -186,6 +187,7 @@ export default function ProfileEditScreen() {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
+          Authorization: `Bearer ${user?.userData?.access_token}`,
         },
         body: JSON.stringify({
           authorName: name,
@@ -236,13 +238,14 @@ export default function ProfileEditScreen() {
         if (deleteError) {
           console.error("Delete error:", deleteError);
         } else {
-          console.log("✅ Old avatar(s) deleted:", filesToDelete);
+          //console.log("✅ Old avatar(s) deleted:", filesToDelete);
         }
       }
       const response = fetch(`${API_URL_DEVICE}/api/user/update_avatar`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
+          Authorization: `Bearer ${user?.userData?.access_token}`,
         },
         body: JSON.stringify({
           avatarUrl: null,

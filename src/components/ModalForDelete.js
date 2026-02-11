@@ -36,7 +36,7 @@ export default function ModalForDelete({
         method: "DELETE",
         headers: {
           "Content-Type": "application/json",
-          // Authorization: `Bearer ${user.token}`,
+          Authorization: `Bearer ${user?.userData?.access_token}`,
         },
         body: JSON.stringify({ postId: selectedItem }),
       });
@@ -46,7 +46,7 @@ export default function ModalForDelete({
       } else {
         ToastAndroid.show(
           data.message || "Error deleting listing",
-          ToastAndroid.SHORT
+          ToastAndroid.SHORT,
         );
       }
     } catch (error) {

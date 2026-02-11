@@ -49,7 +49,7 @@ export default function ListingDetailScreen({ route }) {
   const { item } = route.params;
   const { user, refreshUser } = useAuth();
   const [fetchedItem, setFetchedItem] = useState(null);
-  console.log("Fetched Item Details:", fetchedItem?.adData?.details);
+  //console.log("Fetched Item Details:", fetchedItem?.adData?.details);
   // console.log("Listing Detail Item:", item);
   const navigation = useNavigation();
   const { width, height } = Dimensions.get("window");
@@ -98,6 +98,7 @@ export default function ListingDetailScreen({ route }) {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
+          Authorization: `Bearer ${user?.userData?.access_token}`,
         },
         body: JSON.stringify({
           postId: item.id,
@@ -140,6 +141,7 @@ export default function ListingDetailScreen({ route }) {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
+          Authorization: `Bearer ${user?.userData?.access_token}`,
         },
         body: JSON.stringify({ postId, userId }),
       });
@@ -187,6 +189,7 @@ export default function ListingDetailScreen({ route }) {
           method: "GET",
           headers: {
             "Content-Type": "application/json",
+            Authorization: `Bearer ${user?.userData?.access_token}`,
           },
         },
       );
@@ -206,7 +209,7 @@ export default function ListingDetailScreen({ route }) {
       } = await supabase.auth.getSession();
       if (session) await refreshUser(session);
     } catch (error) {
-      console.log("Error refreshing user data:", error);
+      console.error("Error refreshing user data:", error);
     } finally {
       setIsRefreshing(false); // Hide the loading indicator
     }

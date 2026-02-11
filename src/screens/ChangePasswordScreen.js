@@ -85,6 +85,7 @@ export default function ChangePasswordScreen() {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
+            Authorization: `Bearer ${user?.userData?.access_token}`,
           },
           body: JSON.stringify({
             email: user.email,

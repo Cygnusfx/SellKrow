@@ -23,11 +23,12 @@ export default function SelectLocationScreen({ route }) {
   const [location, setLocation] = useState(null);
   const [address, setAddress] = useState(null);
   const [loading, setLoading] = useState(false);
-  const [isValid, setIsValid] = useState(false);
+  const [isValid, setIsValid] = useState(false); // If user already has a location, consider it valid
 
   const UpdatedAddress = `${address?.district ? address?.district + ", " : ""}${address?.street ? address?.street + ", " : ""}${address?.city ? address?.city + ", " : ""}${address?.region ? address?.region + ", " : ""}${address?.postalCode ? address?.postalCode + ", " : ""}${address?.country ? address?.country : ""}`;
   const locationString = `${address?.district ? address?.district + ", " : ""}${address?.street ? address?.street + ", " : ""}${address?.region ? address?.region : ""}`;
-
+  // console.log("user in location", user);
+  // console.log("address", user?.address);
   const completeData = {
     ...itemData,
     location: location || {
@@ -42,6 +43,7 @@ export default function SelectLocationScreen({ route }) {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
+          Authorization: `Bearer ${user?.userData?.access_token}`,
         },
         body: JSON.stringify({
           email: user?.email,
@@ -51,20 +53,22 @@ export default function SelectLocationScreen({ route }) {
           latitude: location?.latitude || 0,
         }),
       });
-      ToastAndroid.show("Location updated successfully!", ToastAndroid.SHORT);
+      if ((await response).status === 200) {
+        // console.log("Location updated successfully on the server.");
+        const {
+          data: { session },
+        } = await supabase.auth.getSession();
+        if (session) await refreshUser(session);
+        ToastAndroid.show("Location updated successfully!", ToastAndroid.SHORT);
+      }
     } catch (error) {
       ToastAndroid.show(
         `Failed to change location: ${error.message}`,
         ToastAndroid.SHORT,
       );
-    } finally {
-      const {
-        data: { session },
-      } = await supabase.auth.getSession();
-      if (session) await refreshUser(session);
     }
   };
-  console.log("Item Data in Image Selection Screen:", itemData);
+  //console.log("Item Data in Image Selection Screen:", itemData);
 
   // useEffect(() => {
   //   handleGetCurrentLocation();
@@ -90,7 +94,7 @@ export default function SelectLocationScreen({ route }) {
       if (addresses.length > 0) {
         const place = addresses[0];
         setAddress(place);
-        console.log(place);
+        //console.log(place);
         setIsValid(true);
       }
       setLocation({ latitude, longitude });
@@ -102,8 +106,8 @@ export default function SelectLocationScreen({ route }) {
     }
   };
 
-  console.log("Address:", address);
-  console.log("Location:", location);
+  //console.log("Address:", address);
+  //console.log("Location:", location);
 
   return (
     <SafeAreaView edges={["top", "bottom"]} className="flex-1 bg-background">
@@ -180,17 +184,24 @@ export default function SelectLocationScreen({ route }) {
 
         {/* Bottom Next Button */}
         <TouchableHighlight
-          disabled={!isValid}
+          disabled={itemData.context === "home_screen" && location === null} // Disable if coming from home screen and location not set
           onPress={() => {
             if (itemData.context === "home_screen") {
               handleSubmit();
             } else {
-              navigation.navigate("UserSelectionScreen", {
-                itemData: completeData,
-              });
+              if (user?.location || location) {
+                navigation.navigate("UserSelectionScreen", {
+                  itemData: completeData,
+                });
+              } else {
+                ToastAndroid.show(
+                  "Please select a location to proceed.",
+                  ToastAndroid.SHORT,
+                );
+              }
             }
           }}
-          className={`rounded-full p-4 ${isValid ? "bg-listBut" : "bg-gray-500"} items-center justify-center absolute bottom-4 left-6 right-6`}
+          className={`rounded-full p-4 ${itemData.context === "home_screen" && location === null ? "bg-gray-500" : "bg-listBut"} items-center justify-center absolute bottom-4 left-6 right-6`}
         >
           <AppText
             style={{ fontFamily: "PoppinsMedium" }}

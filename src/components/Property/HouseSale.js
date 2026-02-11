@@ -1,10 +1,4 @@
-import {
-  View,
-  Text,
-  Dimensions,
-  ScrollView,
-  
-} from "react-native";
+import { View, Text, Dimensions, ScrollView } from "react-native";
 import React, { useEffect, useState } from "react";
 import { Chip, TextInput } from "react-native-paper";
 import ModalInfo from "../ModalInfo";
@@ -33,16 +27,6 @@ export default function HouseSale({ houseDataInfo }) {
   });
 
   const handleInputChange = (field, value) => {
-    // console.log("HANDLE INPUT → FIELD:", field, "VALUE:", value);
-
-    // if (field === "driven") {
-    //   // Limit to 6 characters for KM driven
-    //   if (value.length > 6) return;
-    // }
-    // if (field === "year") {
-    //   // Limit to 4 characters for year
-    //   if (value.length > 4) return;
-    // }
     setHouseData({ ...houseData, [field]: value });
   };
 

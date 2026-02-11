@@ -38,7 +38,7 @@ function RootNavigator() {
     socket?.connect();
 
     socket?.on("connect", () => {
-      console.log("SOCKET CONNECTED:", socket.id);
+      //console.log("SOCKET CONNECTED:", socket.id);
     });
 
     socket?.on("dm_notification", (data) => {

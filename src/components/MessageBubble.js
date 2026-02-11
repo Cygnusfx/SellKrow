@@ -70,7 +70,7 @@ export default function MessageBubble({ msg, onDelete }) {
       onLongPress={() => {
         if (isSender) {
           Vibration.vibrate(50);
-          console.log("Long press!");
+          // console.log("Long press!");
           setIsVisible(!isVisible);
           setSelectedItem(msg.id);
         }

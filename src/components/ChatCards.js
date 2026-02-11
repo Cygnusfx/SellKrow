@@ -38,7 +38,7 @@ export default function ChatCards({
       }}
       onLongPress={() => {
         Vibration.vibrate(80);
-        console.log("Long press!");
+        // console.log("Long press!");
         setSelectedItem(conversation.id);
         setVisible(true);
       }}

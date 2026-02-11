@@ -30,7 +30,7 @@ export default function ChatScreen() {
   const [anyMessage, setAnyMessage] = useState([]);
   const [isFocused, setIsFocused] = useState(false);
   const [baseList, setBaseList] = useState([]);
-  console.log("Selected item in ChatScreen:", selectedItem);
+  //console.log("Selected item in ChatScreen:", selectedItem);
 
   const handleRefresh = async () => {
     setIsRefreshing(true);
@@ -45,7 +45,7 @@ export default function ChatScreen() {
       setIsRefreshing(false);
     }
   };
-  console.log("User in ChatScreen:", user);
+  //console.log("User in ChatScreen:", user);
 
   useEffect(() => {
     const isSender = user?.conversations?.some((convos) =>
@@ -79,7 +79,7 @@ export default function ChatScreen() {
     setFilteredConversations(filtered);
   }, [user, text]);
 
-  console.log("filteredConversations:", filteredConversations);
+  //console.log("filteredConversations:", filteredConversations);
 
   return (
     <SafeAreaView edges={["top"]} className="flex-1 bg-background">

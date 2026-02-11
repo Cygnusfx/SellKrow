@@ -19,11 +19,12 @@ import { useNavigation } from "@react-navigation/native";
 import { useAuth } from "../context/AuthContext.js";
 import { useNotificationsContext } from "../context/NotificationsProvider";
 import { API_URL_DEVICE } from "@env";
+import { supabase } from "../context/Supabase.js";
 
 export default function HomeScreen() {
   const { width, height } = Dimensions.get("window");
   const navigation = useNavigation();
-  const { user, logout } = useAuth();
+  const { user, logout, refreshUser } = useAuth();
   const { expoPushToken, notification, sendLocalNotification } =
     useNotificationsContext();
   const [listings, setListings] = useState([]);
@@ -56,6 +57,7 @@ export default function HomeScreen() {
           method: "GET",
           headers: {
             "Content-Type": "application/json",
+            Authorization: `Bearer ${user?.userData?.access_token}`,
           },
         },
       );
@@ -77,6 +79,10 @@ export default function HomeScreen() {
     } catch (error) {
       console.error("Error refreshing listings:", error);
     } finally {
+      const {
+        data: { session },
+      } = await supabase.auth.getSession();
+      if (session) await refreshUser(session);
       setIsRefreshing(false);
     }
   };
@@ -118,7 +124,7 @@ export default function HomeScreen() {
                   className="flex flex-row gap-3 justify-between items-center bg-smallBut rounded-full px-4 py-3 "
                 >
                   <AppText className="text-white text-md mt-1">
-                    Dilshad Garden, Delhi
+                    {user?.location ? user.location : "Select Location"}
                   </AppText>
                   <ChevronRight size={22} color="white" strokeWidth={2} />
                 </View>

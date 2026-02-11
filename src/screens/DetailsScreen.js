@@ -32,8 +32,8 @@ import GuestHouse from "../components/Property/GuestHouse.js";
 
 export default function DetailsScreen({ route }) {
   const { itemData, context } = route.params;
-  console.log("Item Data:", itemData);
-  console.log("Context:", context);
+  //console.log("Item Data:", itemData);
+  //console.log("Context:", context);
   const navigation = useNavigation();
   const [data, setData] = useState({});
   const [adData, setAdData] = useState({});
@@ -52,7 +52,7 @@ export default function DetailsScreen({ route }) {
   // console.log("Complete Data:", completeData);
   const isValid = Object.values(completeData).every((value) => value !== "");
   const handleSubmit = () => {
-    console.log("Complete Data Submitted:", completeData);
+    //console.log("Complete Data Submitted:", completeData);
   };
 
   return (

@@ -21,7 +21,7 @@ export default function SearchScreen({ route }) {
   const { itemData } = route.params;
   const { user } = useAuth();
   const navigation = useNavigation();
-  console.log("SearchScreen itemData:", itemData);
+  //console.log("SearchScreen itemData:", itemData);
   const [text, setText] = useState(itemData || "");
   const [loading, setLoading] = useState(false);
   // const [text, setText] = useState("");
@@ -46,8 +46,9 @@ export default function SearchScreen({ route }) {
           method: "GET",
           headers: {
             "Content-Type": "application/json",
+            Authorization: `Bearer ${user?.userData?.access_token}`,
           },
-        }
+        },
       );
       const data = await response.json();
       // console.log("Search results:", data.listings);

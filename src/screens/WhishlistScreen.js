@@ -18,7 +18,7 @@ export default function WhishlistScreen() {
   const { user } = useAuth();
   const navigation = useNavigation();
   const { width, height } = Dimensions.get("window");
-  console.log(user?.likes);
+  //console.log(user?.likes);
   return (
     <SafeAreaView edges={["top"]} className="flex-1 bg-background">
       <View className="flex flex-col px-4 py-4">
