@@ -10,12 +10,12 @@ web-build/
 expo-env.d.ts
 
 #assets
-assets/*
+# assets/*
 
-!assets/icon.png
-!assets/splash-icon.png
-!assets/adaptive-icon.png
-!assets/favicon.png
+# !assets/icon.png
+# !assets/splash-icon.png
+# !assets/adaptive-icon.png
+# !assets/favicon.png
 
 # Native
 .kotlin/
