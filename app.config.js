@@ -24,7 +24,7 @@ export default {
       edgeToEdgeEnabled: true,
       permissions: ["android.permission.RECORD_AUDIO"],
       adaptiveIcon: {
-        foregroundImage: "./assets/splash-icon.png",
+        foregroundImage: "./assets/adaptive-icon.png",
         backgroundColor: "#4CD17F",
       },
     },
